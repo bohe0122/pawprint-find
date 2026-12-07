@@ -27,7 +27,7 @@ Project 2's research agent is still in this repo, unchanged, at **/explore** (th
 ## Grader tasks
 
 Start each task from the home page; Task 2 continues from Task 1. Each finishes in well under a minute (median
-reply about 9 s when measured locally; the first request after the service has been idle can take longer). The
+reply about 8 s when measured locally; the first request after the service has been idle can take longer). The
 deployed records run through **Dec 6, 2026** (shown at the bottom of the sidebar), so the tasks use dates
 before then.
 
@@ -96,7 +96,9 @@ the database and every Animal ID and count in the reply against the search the a
 | **hybrid + rerank** | **0.843** | **0.932** | **0.880** |
 
 Match labels (60 test cases): when the pet is *not* in the records, 2 of 60 searches (3.3%) still labeled
-something strong. Agent eval (30 conversations): AGENT_EVAL_RESULT_GOES_HERE. The design, evaluation, cost and risks are
+something strong. Agent eval (30 conversations, final version): 29 of 30 passed, with no errors. The one failure was a
+retrieval miss: a 7-month-old gray striped and white cat whose record didn't make the top 5. Median reply
+8.2 s, slowest 12.2 s (`evals/results/agent_round3.json`; rounds 1 and 2 are kept alongside it). The design, evaluation, cost and risks are
 discussed in [DESIGN.md](DESIGN.md).
 
 ## Data
