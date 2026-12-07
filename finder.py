@@ -404,6 +404,8 @@ def rank(q: LostPet, method: str = "hybrid", store: VectorStore | None = None,
     fusion = fusion or FusionWeights()
     pool = candidate_pool(q, window=window) if pool is None else pool.copy()
     used, fallback = method, None
+    if pool.empty:  # no intakes in the window (e.g. a date before the records start): nothing to rank
+        return Ranked(method, method, pool, (time.perf_counter() - t0) * 1000)
     pool["attribute_score"] = attribute_scores(q, pool, weights).score.values
     lists, w = [pool.attribute_score.values], [fusion.attributes]
     if method in ("bm25", "hybrid", "hybrid+rerank"):

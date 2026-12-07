@@ -46,7 +46,11 @@ def main() -> None:
             calls[it["call_id"]] = it["name"]
             print(f"  TOOL CALL {it['name']}: {it['arguments']}")
         elif kind == "function_call_output" and calls.get(it["call_id"]) == "search_shelter":
-            out = json.loads(it["output"])
+            try:
+                out = json.loads(it["output"])
+            except (TypeError, ValueError):  # the tool raised: the SDK passed the error text to the model
+                print(f"  SEARCH FAILED: {str(it['output'])[:200]}")
+                continue
             matches = out.get("matches", [])
             shown, count = {m["animal_id"] for m in matches}, len(matches)
             print(f"  SEARCH RESULT: searched {out.get('searched')}, {count} matches")

@@ -66,6 +66,7 @@ class FindContext:
     inquiry: dict | None = None  # the approved inquiry
     searches: list[dict] = field(default_factory=list)  # every search this session ran, for evals and cost
     today: datetime | None = None  # None = now; the agent eval sets it to replay old cases ("yesterday")
+    turn_searches: int = 0  # searches since the owner's last message: one per message, so the cards match the reply
 
 
 # Turning records into words an owner can use
@@ -166,10 +167,15 @@ def search_shelter(
         window: 'default' searches intakes from 2 days before to 14 days after lost_date; 'expanded' to 30
             days after; 'wide' 7 days before to 60 after. Start with default; widen only if the owner agrees.
     """
+    if ctx.context.turn_searches:
+        return json.dumps({"error": "You already searched for this message, and its matches are on the page.",
+                           "what_to_do": "Answer the owner from that result. If another search would help "
+                                         "(a different date or a wider window), ask the owner first."})
     try:
         when = datetime.fromisoformat(lost_date)
     except ValueError:
         return json.dumps({"error": f"lost_date '{lost_date}' isn't YYYY-MM-DD.", "what_to_do": "Ask the owner which day, then retry."})
+    ctx.context.turn_searches += 1
     latest = finder.latest_intake_date()
     q = finder.LostPet(species=species, lost_date=when, breed=breed, colors=colors,
                        sex=None if sex == "unknown" else sex, age_years=age_years,
@@ -206,6 +212,10 @@ def search_shelter(
         "no_reliable_match": not matches,
         "shelter_contact": {k: SHELTER[k] for k in ("name", "reclaim_phone", "reclaim_email", "address", "hold")},
     }
+    earliest = finder.corpus().intake_date.min().to_pydatetime()
+    if when < earliest:
+        out["note"] = (f"The shelter records we have start on {earliest:%b %-d, %Y}, after this pet went missing, "
+                       "so there's nothing to search. Tell the owner to call the shelter.")
     if when > latest:
         out["note"] = (f"The shelter records we have end on {latest:%b %-d, %Y}, before this pet went missing. "
                        "Tell the owner to search the shelter's live list and call.")
@@ -357,6 +367,7 @@ async def find_chat(req: FindRequest):
     if session_id in pending:  # a new message instead of a decision: treat the draft as cancelled
         await _decide(session_id, approve=False, inquiry=None)
     ctx = contexts.setdefault(session_id, FindContext())
+    ctx.turn_searches = 0
     try:
         result = await Runner.run(find_agent, req.message, context=ctx,
                                   session=SQLiteSession(f"find-{session_id}", SESSIONS_DB), max_turns=8)
