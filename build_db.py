@@ -48,7 +48,7 @@ def download(force: bool) -> None:
             urllib.request.urlretrieve(url, path)
 
 
-# --- Shared helpers ---
+# Shared helpers
 
 
 def age_in_years(text) -> float | None:
@@ -89,7 +89,7 @@ def austin_zip(address) -> str | None:
     return m.group(1) if m else None
 
 
-# --- Old system: Oct 2013 - May 2025 ---
+# Old system: Oct 2013 - May 2025
 
 
 def build_stays() -> pd.DataFrame:
@@ -149,7 +149,7 @@ def build_stays() -> pd.DataFrame:
     })
 
 
-# --- New system (ShelterBuddy): May 2025 - today ---
+# New system (ShelterBuddy): May 2025 - today
 
 # The new system's outcome labels, grouped like the old system's Outcome Type.
 OUTCOME_GROUPS = {

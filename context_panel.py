@@ -1,19 +1,23 @@
-"""A side panel that shows the context: the exact message list sent to the model each turn.
+"""
+A side panel that shows the messages sent to the AI model
+during each turn.
 
-To add it to a web agent that keeps a `sessions` dict:
+To add the panel to a web agent with a sessions dictionary:
+
     app.py:      add_context_panel(app, sessions)
     index.html:  <script src="/context-panel.js"></script>
-                 then call showContext(sessionId) whenever the session changes
-Delete those lines to remove it.
 
-Several agents: store an AgentContexts in sessions instead of a message list, and record each
-agent's context with set() and add(). showContext(sessionId) then draws a timeline: a column per
-agent and a row per moment, so you can see who ran when and who waited on whom.
+Call showContext(sessionId) whenever the user changes sessions.
+To remove the panel, simply delete these lines.
 
-With the OpenAI Agents SDK, pass PanelHooks(contexts, emit) as Runner.run's hooks: it records every
-agent's context for you, and calls emit with an event for each change.
+For multiple agents, use AgentContexts to store each agent's
+messages with set() and add(). The panel displays a timeline
+showing when each agent runs and how the agents work together.
+
+If using the OpenAI Agents SDK, pass PanelHooks(contexts, emit)
+to Runner.run as hooks. This automatically records each agent's
+context and sends an event whenever the context changes.
 """
-
 import json
 from pathlib import Path
 
@@ -158,7 +162,7 @@ def from_agents_sdk(system_prompt: str | None, items: list[dict]) -> list[dict]:
     return messages
 
 
-# --- OpenAI Agents SDK ---
+# OpenAI Agents SDK
 
 
 def _plain(value):

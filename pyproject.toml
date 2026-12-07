@@ -11,10 +11,14 @@ dependencies = [
     "python-dotenv>=1.0",
     "duckdb>=1.1",
     "pandas>=2.2",
+    "numpy>=1.26",
+    "zipcodes>=1.2",
 ]
 
 [dependency-groups]
 dev = [
+    # offline stand-in embedder for tests (EMBEDDER=spacy); model wheel from github.com/explosion/spacy-models
+    "spacy>=3.8",
     "httpx>=0.28.1",
     "pytest>=9.2.0",
 ]

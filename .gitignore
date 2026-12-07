@@ -19,3 +19,6 @@ data/raw/
 
 # SDK session store (conversation history), created at runtime
 conversations.db
+
+# Offline stand-in vectors (EMBEDDER=spacy), for tests only
+data/descriptor_vectors_spacy.npz

@@ -1,0 +1,1237 @@
+{
+ "split": "tune",
+ "embedder": "spacy",
+ "cases": 50,
+ "summary": {
+  "bm25": {
+   "n": 50,
+   "top1": 0.68,
+   "recall@5": 0.9,
+   "mrr": 0.7757267080745343,
+   "ms": 4.047915500001054,
+   "pool": 203.5,
+   "recall@5_easy": 1.0,
+   "recall@5_medium": 0.8666666666666667,
+   "recall@5_hard": 0.9166666666666666,
+   "fallbacks": 0
+  },
+  "hybrid": {
+   "n": 50,
+   "top1": 0.68,
+   "recall@5": 0.82,
+   "mrr": 0.7466071428571429,
+   "ms": 5.693362999998897,
+   "pool": 203.5,
+   "recall@5_easy": 1.0,
+   "recall@5_medium": 0.8,
+   "recall@5_hard": 0.75,
+   "fallbacks": 0
+  }
+ },
+ "per_case": {
+  "bm25": [
+   {
+    "id": "rto-7126-20250508",
+    "difficulty": "medium",
+    "rank": 1,
+    "ms": 367.65152899999975,
+    "pool": 193,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-7132-20250508",
+    "difficulty": "medium",
+    "rank": 1,
+    "ms": 8.86763600000151,
+    "pool": 375,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-7295-20250510",
+    "difficulty": "medium",
+    "rank": 2,
+    "ms": 4.2237679999992395,
+    "pool": 198,
+    "run_ranks": [
+     2
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-7307-20250511",
+    "difficulty": "easy",
+    "rank": 1,
+    "ms": 3.026624000000311,
+    "pool": 198,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-7387-20250512",
+    "difficulty": "medium",
+    "rank": 1,
+    "ms": 4.120232999998308,
+    "pool": 197,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-7451-20250513",
+    "difficulty": "medium",
+    "rank": 1,
+    "ms": 4.1498099999977,
+    "pool": 206,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-7474-20250514",
+    "difficulty": "medium",
+    "rank": 12,
+    "ms": 7.846149999998886,
+    "pool": 369,
+    "run_ranks": [
+     12
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-7574-20250515",
+    "difficulty": "medium",
+    "rank": 1,
+    "ms": 3.145728999999875,
+    "pool": 209,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-7581-20250515",
+    "difficulty": "hard",
+    "rank": 2,
+    "ms": 2.9838829999988548,
+    "pool": 196,
+    "run_ranks": [
+     2
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-7594-20250515",
+    "difficulty": "hard",
+    "rank": 1,
+    "ms": 2.9684900000006564,
+    "pool": 213,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-7804-20250518",
+    "difficulty": "hard",
+    "rank": 4,
+    "ms": 3.0407279999984382,
+    "pool": 206,
+    "run_ranks": [
+     4
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-7803-20250518",
+    "difficulty": "medium",
+    "rank": 15,
+    "ms": 4.827634000001524,
+    "pool": 197,
+    "run_ranks": [
+     15
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-7998-20250521",
+    "difficulty": "medium",
+    "rank": 1,
+    "ms": 3.128199999999026,
+    "pool": 217,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-8000-20250521",
+    "difficulty": "hard",
+    "rank": 23,
+    "ms": 2.999730999999173,
+    "pool": 200,
+    "run_ranks": [
+     23
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-8049-20250522",
+    "difficulty": "easy",
+    "rank": 1,
+    "ms": 3.603112000000408,
+    "pool": 205,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-8046-20250522",
+    "difficulty": "medium",
+    "rank": 1,
+    "ms": 4.584422999997173,
+    "pool": 201,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-8457-20250529",
+    "difficulty": "hard",
+    "rank": 1,
+    "ms": 4.762801999998345,
+    "pool": 246,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-8486-20250529",
+    "difficulty": "hard",
+    "rank": 2,
+    "ms": 3.363457000002512,
+    "pool": 218,
+    "run_ranks": [
+     2
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-8562-20250530",
+    "difficulty": "easy",
+    "rank": 1,
+    "ms": 10.109964000001526,
+    "pool": 466,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-8687-20250606",
+    "difficulty": "hard",
+    "rank": 1,
+    "ms": 7.8140950000005205,
+    "pool": 473,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-9191-20250606",
+    "difficulty": "medium",
+    "rank": 1,
+    "ms": 3.79361999999972,
+    "pool": 209,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-9556-20250610",
+    "difficulty": "medium",
+    "rank": 1,
+    "ms": 3.5393650000017374,
+    "pool": 169,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-9891-20250614",
+    "difficulty": "hard",
+    "rank": 1,
+    "ms": 6.209450000000061,
+    "pool": 422,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-10176-20250617",
+    "difficulty": "medium",
+    "rank": 1,
+    "ms": 5.528109000000114,
+    "pool": 137,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-10272-20250618",
+    "difficulty": "hard",
+    "rank": 5,
+    "ms": 5.4925019999991775,
+    "pool": 374,
+    "run_ranks": [
+     5
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-10532-20250622",
+    "difficulty": "easy",
+    "rank": 1,
+    "ms": 4.439404000002867,
+    "pool": 155,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-10614-20250623",
+    "difficulty": "medium",
+    "rank": 2,
+    "ms": 3.4601119999990715,
+    "pool": 152,
+    "run_ranks": [
+     2
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-10536-20250624",
+    "difficulty": "medium",
+    "rank": 1,
+    "ms": 3.470799999998775,
+    "pool": 155,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-10787-20250625",
+    "difficulty": "medium",
+    "rank": 7,
+    "ms": 6.588821000001133,
+    "pool": 351,
+    "run_ranks": [
+     7
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-10797-20250625",
+    "difficulty": "medium",
+    "rank": 1,
+    "ms": 4.424003000000454,
+    "pool": 338,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-11079-20250628",
+    "difficulty": "medium",
+    "rank": 1,
+    "ms": 4.02232000000069,
+    "pool": 321,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-11095-20250628",
+    "difficulty": "hard",
+    "rank": 1,
+    "ms": 3.2960140000000138,
+    "pool": 159,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-11242-20250630",
+    "difficulty": "easy",
+    "rank": 1,
+    "ms": 3.7781619999996963,
+    "pool": 246,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-11287-20250701",
+    "difficulty": "medium",
+    "rank": 1,
+    "ms": 3.6389220000003775,
+    "pool": 176,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-11309-20250701",
+    "difficulty": "easy",
+    "rank": 1,
+    "ms": 3.6870780000022307,
+    "pool": 187,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-11398-20250702",
+    "difficulty": "medium",
+    "rank": 2,
+    "ms": 7.277337999997968,
+    "pool": 268,
+    "run_ranks": [
+     2
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-11420-20250703",
+    "difficulty": "medium",
+    "rank": 4,
+    "ms": 7.0114960000005055,
+    "pool": 185,
+    "run_ranks": [
+     4
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-11482-20250704",
+    "difficulty": "medium",
+    "rank": 6,
+    "ms": 4.5487900000011905,
+    "pool": 184,
+    "run_ranks": [
+     6
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-11587-20250707",
+    "difficulty": "hard",
+    "rank": 3,
+    "ms": 5.118793000001176,
+    "pool": 267,
+    "run_ranks": [
+     3
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-5949-20250709",
+    "difficulty": "medium",
+    "rank": 1,
+    "ms": 3.713145999999057,
+    "pool": 205,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-11804-20250710",
+    "difficulty": "medium",
+    "rank": 1,
+    "ms": 3.6214060000006043,
+    "pool": 196,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-11813-20250710",
+    "difficulty": "easy",
+    "rank": 1,
+    "ms": 3.728843000001092,
+    "pool": 202,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-11883-20250711",
+    "difficulty": "medium",
+    "rank": 1,
+    "ms": 4.073511000001417,
+    "pool": 291,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-10535-20250714",
+    "difficulty": "medium",
+    "rank": 1,
+    "ms": 3.453271999998009,
+    "pool": 193,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-8178-20250716",
+    "difficulty": "medium",
+    "rank": 2,
+    "ms": 5.026210000000475,
+    "pool": 205,
+    "run_ranks": [
+     2
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-11671-20250716",
+    "difficulty": "medium",
+    "rank": 1,
+    "ms": 4.963655000000955,
+    "pool": 205,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-11674-20250716",
+    "difficulty": "hard",
+    "rank": 4,
+    "ms": 4.6258779999988064,
+    "pool": 181,
+    "run_ranks": [
+     4
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-12365-20250719",
+    "difficulty": "medium",
+    "rank": 1,
+    "ms": 3.474498999999298,
+    "pool": 193,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-12364-20250719",
+    "difficulty": "easy",
+    "rank": 1,
+    "ms": 3.4637440000011566,
+    "pool": 195,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-12399-20250720",
+    "difficulty": "medium",
+    "rank": 1,
+    "ms": 3.447918999999189,
+    "pool": 201,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   }
+  ],
+  "hybrid": [
+   {
+    "id": "rto-7126-20250508",
+    "difficulty": "medium",
+    "rank": 1,
+    "ms": 9.464918000002598,
+    "pool": 193,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-7132-20250508",
+    "difficulty": "medium",
+    "rank": 1,
+    "ms": 7.656453999999258,
+    "pool": 375,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-7295-20250510",
+    "difficulty": "medium",
+    "rank": 2,
+    "ms": 5.312231999997863,
+    "pool": 198,
+    "run_ranks": [
+     2
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-7307-20250511",
+    "difficulty": "easy",
+    "rank": 1,
+    "ms": 5.363447999997106,
+    "pool": 198,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-7387-20250512",
+    "difficulty": "medium",
+    "rank": 1,
+    "ms": 5.0770500000005825,
+    "pool": 197,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-7451-20250513",
+    "difficulty": "medium",
+    "rank": 1,
+    "ms": 5.215952000000357,
+    "pool": 206,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-7474-20250514",
+    "difficulty": "medium",
+    "rank": 16,
+    "ms": 6.292576999999966,
+    "pool": 369,
+    "run_ranks": [
+     16
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-7574-20250515",
+    "difficulty": "medium",
+    "rank": 1,
+    "ms": 5.173440000000085,
+    "pool": 209,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-7581-20250515",
+    "difficulty": "hard",
+    "rank": 1,
+    "ms": 4.975362999999788,
+    "pool": 196,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-7594-20250515",
+    "difficulty": "hard",
+    "rank": 1,
+    "ms": 4.922857000000391,
+    "pool": 213,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-7804-20250518",
+    "difficulty": "hard",
+    "rank": 5,
+    "ms": 4.996929000000705,
+    "pool": 206,
+    "run_ranks": [
+     5
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-7803-20250518",
+    "difficulty": "medium",
+    "rank": 20,
+    "ms": 5.96248099999741,
+    "pool": 197,
+    "run_ranks": [
+     20
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-7998-20250521",
+    "difficulty": "medium",
+    "rank": 1,
+    "ms": 4.973264000000199,
+    "pool": 217,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-8000-20250521",
+    "difficulty": "hard",
+    "rank": 48,
+    "ms": 5.539309999999631,
+    "pool": 200,
+    "run_ranks": [
+     48
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-8049-20250522",
+    "difficulty": "easy",
+    "rank": 1,
+    "ms": 5.787795999999901,
+    "pool": 205,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-8046-20250522",
+    "difficulty": "medium",
+    "rank": 1,
+    "ms": 5.358523000001725,
+    "pool": 201,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-8457-20250529",
+    "difficulty": "hard",
+    "rank": 1,
+    "ms": 5.790510000000637,
+    "pool": 246,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-8486-20250529",
+    "difficulty": "hard",
+    "rank": 2,
+    "ms": 5.302565999997455,
+    "pool": 218,
+    "run_ranks": [
+     2
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-8562-20250530",
+    "difficulty": "easy",
+    "rank": 4,
+    "ms": 7.342730000001296,
+    "pool": 466,
+    "run_ranks": [
+     4
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-8687-20250606",
+    "difficulty": "hard",
+    "rank": 1,
+    "ms": 7.862191000000962,
+    "pool": 473,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-9191-20250606",
+    "difficulty": "medium",
+    "rank": 1,
+    "ms": 6.073187999998453,
+    "pool": 209,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-9556-20250610",
+    "difficulty": "medium",
+    "rank": 1,
+    "ms": 5.780172999998001,
+    "pool": 169,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-9891-20250614",
+    "difficulty": "hard",
+    "rank": 1,
+    "ms": 7.7909490000003245,
+    "pool": 422,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-10176-20250617",
+    "difficulty": "medium",
+    "rank": 1,
+    "ms": 5.461478000000852,
+    "pool": 137,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-10272-20250618",
+    "difficulty": "hard",
+    "rank": 6,
+    "ms": 6.59832699999896,
+    "pool": 374,
+    "run_ranks": [
+     6
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-10532-20250622",
+    "difficulty": "easy",
+    "rank": 1,
+    "ms": 5.520960000001907,
+    "pool": 155,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-10614-20250623",
+    "difficulty": "medium",
+    "rank": 1,
+    "ms": 5.672445999998388,
+    "pool": 152,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-10536-20250624",
+    "difficulty": "medium",
+    "rank": 1,
+    "ms": 5.52588100000051,
+    "pool": 155,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-10787-20250625",
+    "difficulty": "medium",
+    "rank": 16,
+    "ms": 6.69794600000273,
+    "pool": 351,
+    "run_ranks": [
+     16
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-10797-20250625",
+    "difficulty": "medium",
+    "rank": 1,
+    "ms": 6.355963000000742,
+    "pool": 338,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-11079-20250628",
+    "difficulty": "medium",
+    "rank": 1,
+    "ms": 6.444123999997942,
+    "pool": 321,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-11095-20250628",
+    "difficulty": "hard",
+    "rank": 1,
+    "ms": 5.439729999999088,
+    "pool": 159,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-11242-20250630",
+    "difficulty": "easy",
+    "rank": 1,
+    "ms": 6.10674800000055,
+    "pool": 246,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-11287-20250701",
+    "difficulty": "medium",
+    "rank": 1,
+    "ms": 5.714279999999405,
+    "pool": 176,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-11309-20250701",
+    "difficulty": "easy",
+    "rank": 5,
+    "ms": 9.345519000000024,
+    "pool": 187,
+    "run_ranks": [
+     5
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-11398-20250702",
+    "difficulty": "medium",
+    "rank": 3,
+    "ms": 8.803634999999588,
+    "pool": 268,
+    "run_ranks": [
+     3
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-11420-20250703",
+    "difficulty": "medium",
+    "rank": 8,
+    "ms": 8.422463999998797,
+    "pool": 185,
+    "run_ranks": [
+     8
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-11482-20250704",
+    "difficulty": "medium",
+    "rank": 6,
+    "ms": 5.574228000000403,
+    "pool": 184,
+    "run_ranks": [
+     6
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-11587-20250707",
+    "difficulty": "hard",
+    "rank": 7,
+    "ms": 6.11049499999794,
+    "pool": 267,
+    "run_ranks": [
+     7
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-5949-20250709",
+    "difficulty": "medium",
+    "rank": 1,
+    "ms": 5.854692999999855,
+    "pool": 205,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-11804-20250710",
+    "difficulty": "medium",
+    "rank": 1,
+    "ms": 5.76925000000017,
+    "pool": 196,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-11813-20250710",
+    "difficulty": "easy",
+    "rank": 1,
+    "ms": 5.762661000002112,
+    "pool": 202,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-11883-20250711",
+    "difficulty": "medium",
+    "rank": 1,
+    "ms": 6.021335999999877,
+    "pool": 291,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-10535-20250714",
+    "difficulty": "medium",
+    "rank": 1,
+    "ms": 5.383789999999777,
+    "pool": 193,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-8178-20250716",
+    "difficulty": "medium",
+    "rank": 20,
+    "ms": 5.5499410000017235,
+    "pool": 205,
+    "run_ranks": [
+     20
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-11671-20250716",
+    "difficulty": "medium",
+    "rank": 1,
+    "ms": 5.51703600000053,
+    "pool": 205,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-11674-20250716",
+    "difficulty": "hard",
+    "rank": 2,
+    "ms": 5.267480000000546,
+    "pool": 181,
+    "run_ranks": [
+     2
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-12365-20250719",
+    "difficulty": "medium",
+    "rank": 1,
+    "ms": 5.461559000000449,
+    "pool": 193,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-12364-20250719",
+    "difficulty": "easy",
+    "rank": 1,
+    "ms": 5.509010999997344,
+    "pool": 195,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   },
+   {
+    "id": "rto-12399-20250720",
+    "difficulty": "medium",
+    "rank": 1,
+    "ms": 5.486525000002018,
+    "pool": 201,
+    "run_ranks": [
+     1
+    ],
+    "fallback_rank": null,
+    "fallback": null
+   }
+  ]
+ }
+}

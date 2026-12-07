@@ -201,7 +201,7 @@ def run_query(sql: str) -> tuple[str, int]:
     return result.text, len(result.rows)
 
 
-# --- Enum values, for the guardrail: a filter on a value the data doesn't hold matches no rows ---
+# Enum values, for the guardrail: a filter on a value the data doesn't hold matches no rows
 
 # Text columns with a short, fixed set of values. A typo in one of them ('Adopted' for 'Adoption')
 # returns zero rows without any error, so run_sql's guardrail checks them before the query runs.
@@ -228,7 +228,7 @@ def enum_values() -> dict[str, set[str]]:
     return _enums
 
 
-# --- Citation check ---
+# Citation check
 
 CITE = re.compile(r"\[(Q\d+)\]")
 NUMBER = re.compile(r"(?<![\w.])-?\d[\d,]*(?:\.\d+)?")

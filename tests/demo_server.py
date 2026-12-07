@@ -4,6 +4,7 @@ The agents are replaced by the scripted stand-ins from test_pipeline.py, so the 
 board, the clarifying question, citation tags and the sources all work against the real data. The
 report's wording is canned: this checks the plumbing, not the answers. Open http://localhost:8000.
 Try the dashed "Is the shelter doing better?" example to see the clarifying question.
+The lost-pet finder at / uses the scripted Pet Finder from test_find.py: real search, canned replies.
 """
 
 import sys
@@ -16,6 +17,7 @@ import uvicorn
 
 import app
 import test_pipeline
+import test_find  # noqa: F401  (puts the scripted Pet Finder in place)
 
 if __name__ == "__main__":
     test_pipeline.install()

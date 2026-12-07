@@ -55,6 +55,7 @@ from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel
 
 import shelter
+from find_agent import router as find_router
 from context_panel import AgentContexts, PanelHooks, add_context_panel
 
 load_dotenv(Path(__file__).parent / ".env")
@@ -71,7 +72,7 @@ MODEL = LitellmModel(model=MODEL_NAME, api_key=None if not VERTEX else "unused")
 # Limit slow model calls to 45 s with one retry to reduce research latency.
 SETTINGS = ModelSettings(extra_args={"timeout": 45, "num_retries": 1, **({"vertex_location": "global"} if VERTEX else {})})
 
-# --- Caps. Prompts ask for restraint; the code enforces it. Graders wait at most 5 minutes. ---
+# Caps. Prompts ask for restraint; the code enforces it. Graders wait at most 5 minutes.
 MAX_ROUNDS = 3  # research rounds in all: the first fan-out plus at most 2 follow-ups
 FIRST_ROUND = (2, 4)  # the first fan-out sends this many researchers, no fewer, no more
 FOLLOW_UP = (1, 3)  # a follow-up round, for a gap, sends this many
@@ -136,7 +137,7 @@ class ResearchHooks(PanelHooks):
         self.tool_calls.append({"agent": agent.name, "name": tool.name, "args": args, "result": str(result)})
 
 
-# --- Researcher tools: read the data ---
+# Researcher tools: read the data
 
 
 def tool_error(error: str, what_to_do: str, detail: str = "") -> str:
@@ -308,7 +309,7 @@ async def column_values(
     return await _logged_query(ctx, f"most common values of {table}.{column}", sql)
 
 
-# --- The researcher: one angle, by querying the data ---
+# The researcher: one angle, by querying the data
 
 researcher = Agent(
     name="Researcher",
@@ -396,7 +397,7 @@ async def run_researcher(research: Research, number: int, round_: int, task: str
     return finding
 
 
-# --- Lead tools: dispatch, or ask ---
+# Lead tools: dispatch, or ask
 
 
 @function_tool
@@ -525,7 +526,7 @@ clarifier_must_brief = clarifier.clone(
 )
 
 
-# --- The lead: plans, fans out, checks for gaps ---
+# The lead: plans, fans out, checks for gaps
 
 LEAD_INSTRUCTIONS = f"""\
 You lead a research team that answers questions about animal shelter outcomes with data. You get a
@@ -559,7 +560,7 @@ lead = Agent(
     tools=[dispatch_researchers],
 )
 
-# --- The writer: one call, after the research ends ---
+# The writer: one call, after the research ends
 
 writer = Agent(
     name="Writer",
@@ -672,7 +673,7 @@ def _sources(report: str, research: Research, check: dict) -> tuple[str, list[di
     return "\n".join(lines), sources
 
 
-# --- One message in, a clarifying question or a cited report out ---
+# One message in, a clarifying question or a cited report out
 
 def _answer_summary(report: str, limit: int = 900) -> str:
     """The report's opening answer, without citations: what the session remembers of it."""
@@ -749,7 +750,7 @@ async def answer(session_id: str, message: str, hooks: ResearchHooks) -> Answer:
     return Answer("report", f"{report.strip()}\n\n{sources_md}", sources, check)
 
 
-# --- FastAPI App ---
+# FastAPI App
 
 HERE = Path(__file__).parent
 
@@ -768,9 +769,18 @@ def new_run(emit) -> tuple[str, ResearchHooks]:
     return run_id, ResearchHooks(sessions[run_id], emit)
 
 
+# Final project: the lost-pet finder is the home page. Project 2's research page moved to /explore.
+app.include_router(find_router)
+
+
 @app.get("/")
 def index():
     # no-cache: browsers otherwise keep serving an old page after a redeploy
+    return FileResponse(HERE / "find.html", headers={"Cache-Control": "no-cache"})
+
+
+@app.get("/explore")
+def explore():
     return FileResponse(HERE / "index.html", headers={"Cache-Control": "no-cache"})
 
 

@@ -1,0 +1,927 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Pawprint: find a lost pet</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Gaegu:wght@400;700&family=Nunito:ital,wght@0,400;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+        <style>
+            :root {
+                --page: #d4ebfa;
+                --sky: #93ccef;
+                --grass: #7cc45f;
+                --green: #2f8a46; /* title green */
+                --tomato: #e2553f;
+                --cream: #fdf6e3;
+                --butter: #f8d96b;
+                --butter-soft: #fcefb4;
+                --sage: #b9d99f;
+                --blue-tile: #bfe0f6;
+                --pink: #f2a7b5;
+                --ink: #262421;
+                --muted: #6d665b;
+                --line: 3px solid var(--ink);
+                --display: "Fredoka", ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif;
+                --hand: "Gaegu", "Comic Neue", "Chalkboard SE", ui-rounded, system-ui, sans-serif;
+                --body: "Nunito", ui-rounded, system-ui, sans-serif;
+                --mono: "JetBrains Mono", ui-monospace, monospace;
+            }
+            * { box-sizing: border-box; margin: 0; padding: 0; }
+            body {
+                font-family: var(--body);
+                font-size: 1.0625rem;
+                line-height: 1.6;
+                color: var(--ink);
+                background: var(--page);
+            }
+            body:not(.show-context) { margin-right: 0 !important; }
+            body:not(.show-context) #context-panel { display: none; }
+            a { color: var(--ink); font-weight: 700; text-decoration-thickness: 2px; text-underline-offset: 2px; }
+            :focus-visible { outline: 3px dashed var(--tomato); outline-offset: 3px; }
+            button { font: inherit; cursor: pointer; color: inherit; }
+            .page { max-width: 1200px; margin: 0 auto; padding: 1.75rem 1.25rem 4rem; }
+            .card { border: var(--line); border-radius: 26px; background: var(--cream); }
+            .title {
+                font-family: var(--display);
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 0.03em;
+                line-height: 0.95;
+            }
+            .title .g { color: var(--green); }
+            .title .r { color: var(--tomato); }
+            .hand { font-family: var(--hand); font-weight: 700; }
+            svg.ico { width: 1.3em; height: 1.3em; flex: none; }
+
+            /* --- Poster: the picnic --- */
+            .poster {
+                position: relative;
+                overflow: hidden;
+                background: var(--sky);
+                border: var(--line);
+                border-radius: 34px;
+            }
+            .poster-top {
+                position: relative;
+                z-index: 1;
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+                gap: 1.75rem;
+                align-items: start;
+                padding: 1.3rem 1.8rem 0;
+            }
+            .wordmark { font-size: clamp(2.5rem, 5.5vw, 3.9rem); letter-spacing: 0.05em; text-shadow: 2px 2px 0 #fffdf6; }
+            .club { font-size: 1.2rem; margin: 0.15rem 0 0.8rem 0.15rem; letter-spacing: 0.03em; }
+            .note {
+                background: var(--cream);
+                border: var(--line);
+                border-radius: 22px;
+                padding: 0.95rem 1.15rem 1rem;
+                box-shadow: 4px 5px 0 var(--ink);
+            }
+            .note h1 {
+                font-family: var(--display);
+                font-weight: 600;
+                font-size: clamp(1.25rem, 2vw, 1.55rem);
+                line-height: 1.18;
+                margin-bottom: 0.45rem;
+            }
+            .note p { font-size: 0.93rem; line-height: 1.55; color: var(--muted); }
+            .note strong { color: var(--ink); }
+            .clouds { position: absolute; top: 0.4rem; right: 1.2rem; width: 15rem; z-index: 0; }
+            .poster .ask { box-shadow: 4px 5px 0 var(--ink); margin-top: 3.4rem; }
+            .scene { display: block; width: 100%; height: auto; margin-top: -1.2rem; position: relative; z-index: 0; }
+
+            /* --- Tiles: how it works, and the records --- */
+            .tiles {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0.9rem;
+                margin: 0;
+                list-style: none;
+            }
+            .tile {
+                border: var(--line);
+                border-radius: 22px;
+                padding: 1rem 1.1rem 1.1rem;
+                position: relative;
+            }
+            .tile:nth-child(1) { background: var(--butter-soft); }
+            .tile:nth-child(2) { background: var(--sage); }
+            .tile:nth-child(3) { background: var(--blue-tile); }
+            .tile:nth-child(4) { background: #fbd6dc; }
+            .tile:nth-child(5) { background: var(--cream); }
+            .tile-wide { grid-column: 1 / -1; }
+            .tile-wide .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.2rem; }
+            .tile-wide .facts li:nth-child(2) { border-top: none; padding-top: 0; }
+            .tile-head { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.45rem; }
+            .tile-head svg { width: 3rem; height: 3rem; flex: none; }
+            .tile h2 { font-family: var(--display); font-weight: 600; font-size: 1.1rem; line-height: 1.1; text-transform: uppercase; letter-spacing: 0.02em; }
+            .tile p { font-size: 0.93rem; }
+            .tile .step { font-family: var(--hand); font-size: 1.05rem; color: var(--muted); display: block; line-height: 1; }
+            .facts { list-style: none; display: grid; gap: 0.35rem; font-size: 0.93rem; }
+            .facts li { display: flex; gap: 0.5rem; align-items: center; border-top: 2px solid var(--ink); padding-top: 0.35rem; }
+            .facts li:first-child { border-top: none; padding-top: 0; }
+            .facts b { font-variant-numeric: tabular-nums; }
+
+            /* --- Workspace --- */
+            .workspace {
+                margin-top: 1.5rem;
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) 23rem;
+                gap: 1.5rem;
+                align-items: start;
+            }
+            .ask { padding: 1.05rem 1.2rem 1rem; }
+            .ask-title { font-size: 1.45rem; margin-bottom: 0.1rem; }
+            .ask label { display: block; font-size: 1.15rem; margin-bottom: 0.6rem; color: var(--muted); }
+            .ask-row { display: flex; gap: 0.7rem; }
+            #question {
+                flex: 1;
+                min-width: 0;
+                font: inherit;
+                padding: 0.75rem 1rem;
+                border: var(--line);
+                border-radius: 16px;
+                background: #fff;
+                color: var(--ink);
+            }
+            #question:focus { outline: none; box-shadow: 0 0 0 4px var(--butter); }
+            .btn {
+                font-family: var(--display);
+                font-weight: 600;
+                font-size: 1.1rem;
+                text-transform: uppercase;
+                letter-spacing: 0.04em;
+                padding: 0.6rem 1.3rem;
+                border: var(--line);
+                border-radius: 14px;
+                background: var(--tomato);
+                color: #fff;
+                box-shadow: 0 4px 0 var(--ink);
+                transition: transform 0.08s, box-shadow 0.08s;
+            }
+            .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+            .btn:disabled { opacity: 0.55; cursor: progress; }
+            .examples-label { font-size: 1.05rem; margin: 0.7rem 0 0.35rem; }
+            .examples { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+            .examples button {
+                font-size: 0.82rem;
+                font-weight: 700;
+                padding: 0.35rem 0.8rem;
+                border-radius: 999px;
+                border: 2px solid var(--ink);
+                text-align: left;
+                background: #fff;
+            }
+            .examples button:nth-child(4n + 1) { background: var(--butter-soft); }
+            .examples button:nth-child(4n + 2) { background: var(--sage); }
+            .examples button:nth-child(4n + 3) { background: var(--blue-tile); }
+            .examples button:nth-child(4n + 4) { background: #fbd6dc; }
+            .examples button:hover { transform: translateY(-1px); }
+            .examples button.vague { background: #fff; border-style: dashed; color: var(--muted); }
+            .hint { font-size: 1rem; color: var(--muted); margin-top: 0.55rem; }
+            .new-chat { margin-top: 0.5rem; font-size: 1.05rem; background: #fff; border: 2px dashed var(--ink); border-radius: 12px; padding: 0.15rem 0.7rem; }
+            .new-chat[hidden] { display: none; }
+
+            .thread { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.25rem; }
+            .bubble {
+                max-width: 75ch;
+                padding: 0.75rem 1.05rem;
+                border: var(--line);
+                border-radius: 20px;
+            }
+            .bubble.you {
+                align-self: flex-end;
+                background: var(--blue-tile);
+                border-bottom-right-radius: 6px;
+                font-weight: 700;
+            }
+            .bubble.lead {
+                display: flex;
+                gap: 0.8rem;
+                align-items: center;
+                background: var(--butter-soft);
+                border-bottom-left-radius: 6px;
+            }
+            .bubble.lead .avatar { width: 3.2rem; height: 3.2rem; }
+            .bubble.lead b { display: block; font-family: var(--display); font-weight: 600; text-transform: uppercase; color: var(--green); letter-spacing: 0.02em; }
+            .bubble.error { background: #fbd6dc; }
+            .bubble.error b { display: block; font-family: var(--display); font-weight: 600; text-transform: uppercase; color: var(--tomato); }
+            .working { display: flex; align-items: center; gap: 0.6rem; font-family: var(--hand); font-weight: 700; font-size: 1.15rem; color: var(--muted); padding-left: 0.3rem; }
+            .working .trail { display: inline-flex; gap: 0.3rem; color: var(--tomato); }
+            .working .trail svg { width: 1.1rem; height: 1.1rem; }
+
+            /* The report */
+            .report { padding: 0 0 1.75rem; overflow: hidden; }
+            .report-banner {
+                display: flex;
+                align-items: flex-end;
+                gap: 0.8rem;
+                background: var(--grass);
+                border-bottom: var(--line);
+                padding: 0.9rem 1.6rem 0;
+            }
+            .report-banner .avatar { width: 4rem; height: 4rem; margin-bottom: -0.35rem; }
+            .report-banner .title { font-size: 1.6rem; padding-bottom: 0.6rem; color: #fffdf6; text-shadow: 2px 2px 0 var(--ink); }
+            .report-inner { padding: 1.4rem 1.8rem 0; }
+            .report-body { max-width: 70ch; }
+            .report-body h2, .report-body h3 {
+                font-family: var(--display);
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 0.02em;
+                font-size: 1.3rem;
+                line-height: 1.2;
+                margin: 1.6rem 0 0.5rem;
+                padding-bottom: 0.25rem;
+                border-bottom: 2px solid var(--ink);
+            }
+            .report-body > :first-child { margin-top: 0; }
+            .report-body h3:nth-of-type(odd), .report-body h2:nth-of-type(odd) { color: var(--green); }
+            .report-body h3:nth-of-type(even), .report-body h2:nth-of-type(even) { color: var(--tomato); }
+            .report-body h4 { font-family: var(--display); font-weight: 600; margin: 1.2rem 0 0.4rem; }
+            .report-body p, .report-body ul, .report-body ol { margin-bottom: 0.8rem; }
+            .report-body ul, .report-body ol { padding-left: 1.3rem; }
+            .report-body li::marker { color: var(--tomato); }
+            .report-body strong { font-weight: 800; }
+            .report-body code { font-family: var(--mono); font-size: 0.85em; background: var(--butter-soft); padding: 0 0.25em; border-radius: 4px; }
+            .report-body table { border-collapse: collapse; margin: 0.5rem 0 1rem; font-size: 0.92rem; }
+            .report-body th, .report-body td { border-bottom: 2px solid var(--ink); padding: 0.3rem 0.8rem 0.3rem 0; text-align: left; }
+
+            /* A citation: a little tag that opens the query behind the number */
+            .cite {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.15em;
+                font-family: var(--display);
+                font-weight: 600;
+                font-size: 0.72em;
+                line-height: 1;
+                padding: 0.22em 0.5em 0.2em 0.4em;
+                margin: 0 0.12em;
+                border: 2px solid var(--ink);
+                border-radius: 8px;
+                background: var(--butter);
+                vertical-align: 0.12em;
+            }
+            .cite svg { width: 0.95em; height: 0.95em; color: var(--tomato); }
+            .cite:hover { background: var(--tomato); color: #fff; }
+            .cite:hover svg { color: #fff; }
+
+            .check {
+                display: flex;
+                gap: 0.6rem;
+                align-items: center;
+                margin-top: 1.4rem;
+                padding: 0.65rem 0.95rem;
+                border: 2px solid var(--ink);
+                border-radius: 16px;
+                font-weight: 700;
+                font-size: 0.93rem;
+                background: var(--sage);
+            }
+            .check.bad { background: #fbd6dc; }
+            .check .stamp {
+                flex: none;
+                font-family: var(--display);
+                font-weight: 600;
+                text-transform: uppercase;
+                font-size: 0.72rem;
+                letter-spacing: 0.03em;
+                line-height: 1.05;
+                text-align: center;
+                width: 4.2rem;
+                height: 4.2rem;
+                display: grid;
+                place-items: center;
+                border: 2.5px solid var(--green);
+                color: var(--green);
+                border-radius: 50%;
+                transform: rotate(-12deg);
+                background: #fffdf6;
+            }
+            .check.bad .stamp { border-color: var(--tomato); color: var(--tomato); }
+
+            .sources { margin-top: 1.5rem; }
+            .sources > h2 { font-size: 1.3rem; margin-bottom: 0.25rem; }
+            .sources > p { font-size: 0.92rem; color: var(--muted); margin-bottom: 0.75rem; }
+            details.source { border: 2px solid var(--ink); border-radius: 16px; margin-bottom: 0.5rem; background: #fff; }
+            details.source[open] { background: #fffdf6; }
+            details.source.flash { box-shadow: 0 0 0 4px var(--butter); }
+            details.source summary { cursor: pointer; padding: 0.55rem 0.85rem; display: flex; gap: 0.6rem; align-items: center; font-size: 0.93rem; font-weight: 700; }
+            details.source summary .cite { flex: none; font-size: 0.8rem; }
+            details.source summary small { margin-left: auto; white-space: nowrap; font-family: var(--hand); font-size: 1.05rem; color: var(--muted); }
+            .source-body { padding: 0 0.85rem 0.85rem; font-size: 0.86rem; }
+            .source-body pre {
+                font-family: var(--mono);
+                font-size: 0.8rem;
+                white-space: pre-wrap;
+                word-break: break-word;
+                background: #2f3b46;
+                color: #f3f6f8;
+                padding: 0.8rem 0.9rem;
+                border-radius: 12px;
+                border: 2px solid var(--ink);
+                margin-bottom: 0.6rem;
+            }
+            .source-body .result { overflow-x: auto; margin-bottom: 0.5rem; }
+            .source-body table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+            .source-body th, .source-body td { padding: 0.2rem 0.9rem 0.2rem 0; border-bottom: 1.5px solid #cfc6b3; text-align: left; white-space: nowrap; }
+            .source-body .data-link { color: var(--muted); }
+
+            /* --- The research board --- */
+            .board { position: sticky; top: 1rem; padding: 1.1rem 1.1rem 1.2rem; max-height: calc(100vh - 2rem); overflow-y: auto; }
+            .board-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.6rem; }
+            .board-head .title { font-size: 1.45rem; }
+            #status { font-family: var(--hand); font-weight: 700; font-size: 1.1rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+            .board-empty { text-align: center; font-size: 0.93rem; color: var(--muted); padding: 0.4rem 0.3rem 0; }
+            .board-empty .nap { display: flex; justify-content: center; gap: 0.2rem; margin-bottom: 0.4rem; }
+            .board-empty .nap svg { width: 3rem; height: 3rem; }
+            .round-label { font-family: var(--hand); font-weight: 700; font-size: 1.15rem; margin: 0.9rem 0 0.45rem; display: flex; align-items: center; gap: 0.4rem; }
+            .round-label::after { content: ""; flex: 1; border-top: 2px dashed var(--ink); opacity: 0.35; }
+            .lanes { display: grid; gap: 0.55rem; }
+            .lane {
+                display: grid;
+                grid-template-columns: auto minmax(0, 1fr);
+                gap: 0 0.65rem;
+                padding: 0.55rem 0.7rem;
+                border: 2px solid var(--ink);
+                border-radius: 16px;
+                background: #fff;
+                font-size: 0.86rem;
+            }
+            .lane .avatar { grid-row: span 3; width: 2.8rem; height: 2.8rem; }
+            .lane.running { background: var(--butter-soft); }
+            .lane.done { background: #e5f2d8; }
+            .lane-name { font-family: var(--display); font-weight: 600; text-transform: uppercase; font-size: 0.92rem; letter-spacing: 0.02em; }
+            .lane-task { color: var(--muted); margin-bottom: 0.15rem; }
+            .lane-task:empty { display: none; }
+            .lane ol { list-style: none; }
+            .lane li { padding: 0.08rem 0; }
+            .lane li .cite { font-size: 0.68rem; }
+            #toggle-context {
+                margin-top: 1rem;
+                width: 100%;
+                font-family: var(--hand);
+                font-weight: 700;
+                font-size: 1.05rem;
+                background: #fff;
+                border: 2px dashed var(--ink);
+                border-radius: 12px;
+                padding: 0.3rem 0.6rem;
+            }
+
+            .avatar { display: block; flex: none; width: 2.4rem; height: 2.4rem; }
+
+            footer { margin-top: 2.5rem; display: flex; gap: 0.8rem; align-items: flex-start; font-size: 0.88rem; color: var(--muted); max-width: 80ch; }
+            footer svg { width: 1.4rem; height: 1.4rem; color: var(--tomato); flex: none; margin-top: 0.1rem; }
+
+            @media (max-width: 1000px) {
+                .clouds { width: 11rem; }
+                .workspace { grid-template-columns: 1fr; }
+                .board { position: static; max-height: none; }
+            }
+            @media (max-width: 820px) {
+                .poster-top { grid-template-columns: 1fr; }
+                .poster .ask { margin-top: 0; }
+            }
+            @media (max-width: 760px) {
+                .poster-top { grid-template-columns: 1fr; padding: 1.2rem 1rem 0; }
+                .clouds { display: none; }
+                .scene { margin-top: 0.5rem; }
+            }
+            @media (max-width: 560px) {
+                .page { padding: 1rem 0.75rem 3rem; }
+                .tiles { grid-template-columns: 1fr; }
+                .tile-wide .facts { grid-template-columns: 1fr; }
+                .tile-wide .facts li:nth-child(2) { border-top: 2px solid var(--ink); padding-top: 0.35rem; }
+                .ask-row { flex-direction: column; }
+                .report-inner { padding: 1.2rem 1.1rem 0; }
+            }
+            @media (prefers-reduced-motion: no-preference) {
+                .lane.running .avatar { animation: hop 0.9s ease-in-out infinite; }
+                @keyframes hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-4px) rotate(-4deg); } }
+                .working .trail svg { opacity: 0.2; animation: step 1.2s ease-in-out infinite; }
+                .working .trail svg:nth-child(2) { animation-delay: 0.2s; }
+                .working .trail svg:nth-child(3) { animation-delay: 0.4s; }
+                .working .trail svg:nth-child(4) { animation-delay: 0.6s; }
+                @keyframes step { 0%, 100% { opacity: 0.2; } 30% { opacity: 1; } }
+                .clouds { animation: drift 9s ease-in-out infinite alternate; }
+                @keyframes drift { to { transform: translateX(-14px); } }
+            }
+            /* Find */
+            .tabs { display: flex; gap: 0.6rem; margin-bottom: 0.9rem; }
+            .tab { display: inline-flex; align-items: center; gap: 0.45rem; text-decoration: none; font-family: var(--display); font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; padding: 0.45rem 1rem; border: var(--line); border-radius: 14px; background: #fff; box-shadow: 0 3px 0 var(--ink); }
+            .tab.on { background: var(--butter); }
+            .tab:hover { transform: translateY(-1px); }
+            #message { width: 100%; font: inherit; padding: 0.75rem 1rem; border: var(--line); border-radius: 16px; background: #fff; color: var(--ink); resize: vertical; }
+            #message:focus, #draft:focus { outline: none; box-shadow: 0 0 0 4px var(--butter); }
+            .ask-actions { display: flex; gap: 0.7rem; align-items: center; margin-top: 0.7rem; flex-wrap: wrap; }
+            .ask-actions .new-chat { margin-top: 0; }
+            .workspace { grid-template-columns: minmax(0, 1fr) 21rem; }
+            .bubble.finder { display: flex; gap: 0.8rem; align-items: center; background: var(--butter-soft); border-bottom-left-radius: 6px; white-space: pre-wrap; }
+            .bubble.finder .avatar { width: 3.2rem; height: 3.2rem; }
+            .bubble.finder b { display: block; font-family: var(--display); font-weight: 600; text-transform: uppercase; color: var(--green); letter-spacing: 0.02em; white-space: normal; }
+            .chips { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: -0.3rem; }
+            .chips button { font-size: 0.85rem; font-weight: 700; padding: 0.35rem 0.85rem; border-radius: 999px; border: 2px solid var(--ink); background: var(--sage); }
+            #results { margin-top: 1.4rem; }
+            .results-head { display: flex; align-items: baseline; gap: 0.8rem; margin-bottom: 0.7rem; flex-wrap: wrap; }
+            .results-head .title { font-size: 1.5rem; }
+            #results-note { color: var(--muted); font-size: 1.05rem; }
+            .matches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+            .match { padding: 0; overflow: hidden; box-shadow: 4px 5px 0 var(--ink); display: flex; flex-direction: column; }
+            .match-top { display: flex; align-items: center; gap: 0.7rem; padding: 0.7rem 1rem; border-bottom: var(--line); background: var(--butter-soft); }
+            .match.strong .match-top { background: var(--sage); }
+            .match-top .avatar { width: 3rem; height: 3rem; }
+            .match-top h3 { font-family: var(--display); font-weight: 600; font-size: 1.08rem; line-height: 1.15; }
+            .badge { margin-left: auto; flex: none; font-family: var(--display); font-weight: 600; text-transform: uppercase; font-size: 0.72rem; letter-spacing: 0.03em; padding: 0.25rem 0.55rem; border: 2px solid var(--ink); border-radius: 999px; background: #fff; }
+            .match.strong .badge { background: var(--green); color: #fff; }
+            .match-body { padding: 0.75rem 1rem 1rem; display: grid; gap: 0.55rem; font-size: 0.93rem; flex: 1; }
+            .match-body .facts li { border-top-width: 1.5px; }
+            .why b, .diff b, .status b { font-family: var(--display); font-weight: 600; }
+            .diff { color: var(--muted); }
+            .status { background: #fff; border: 2px dashed var(--ink); border-radius: 12px; padding: 0.45rem 0.65rem; font-size: 0.88rem; }
+            .photo-hint { font-size: 0.85rem; color: var(--muted); margin-top: -0.3rem; }
+            .mine { align-self: start; font-size: 0.95rem; padding: 0.45rem 1rem; }
+            .claim { display: grid; gap: 0.45rem; border-top: 2px solid var(--ink); padding-top: 0.6rem; }
+            .claim label { font-family: var(--hand); font-weight: 700; font-size: 1.05rem; color: var(--muted); }
+            .claim input, .claim textarea { font: inherit; font-size: 0.92rem; padding: 0.45rem 0.7rem; border: 2px solid var(--ink); border-radius: 10px; background: #fff; width: 100%; }
+            .claim .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; }
+            .approval, .ready { margin-top: 1.4rem; padding: 1.1rem 1.3rem 1.2rem; box-shadow: 4px 5px 0 var(--ink); }
+            .approval { background: #fff7d6; }
+            .ready { background: #e5f2d8; }
+            .approval-head { display: flex; gap: 1rem; align-items: center; margin-bottom: 0.8rem; }
+            .approval-head .title { font-size: 1.4rem; }
+            .approval-head p { color: var(--muted); font-size: 0.93rem; }
+            .stamp { flex: none; font-family: var(--display); font-weight: 600; text-transform: uppercase; font-size: 0.72rem; letter-spacing: 0.03em; line-height: 1.05; text-align: center; width: 4.4rem; height: 4.4rem; display: grid; place-items: center; border: 2.5px solid var(--tomato); color: var(--tomato); border-radius: 50%; transform: rotate(-12deg); background: #fffdf6; }
+            .stamp.ok { border-color: var(--green); color: var(--green); }
+            #draft { width: 100%; font: inherit; font-size: 0.95rem; line-height: 1.5; padding: 0.8rem 1rem; border: var(--line); border-radius: 14px; background: #fff; resize: vertical; }
+            #final { white-space: pre-wrap; font-family: var(--body); font-size: 0.95rem; line-height: 1.5; background: #fff; border: var(--line); border-radius: 14px; padding: 0.8rem 1rem; }
+            .btn.ok { background: var(--green); }
+            .btn.plain { background: #fff; color: var(--ink); }
+            aside { display: grid; gap: 1rem; position: sticky; top: 1rem; }
+            .side { padding: 1rem 1.1rem 1.1rem; }
+            .side-title { font-size: 1.4rem; margin-bottom: 0.6rem; }
+            .side .facts li { align-items: flex-start; font-size: 0.88rem; }
+            .how summary { cursor: pointer; font-size: 1.15rem; }
+            .how p { font-size: 0.86rem; color: var(--muted); margin: 0.5rem 0 0.6rem; }
+            .records-note { color: var(--muted); font-size: 1rem; text-align: center; }
+            @media (max-width: 1000px) { .workspace { grid-template-columns: 1fr; } aside { position: static; } .matches { grid-template-columns: 1fr; } }
+
+        </style>
+    </head>
+    <body>
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<filter id="crayon" x="-10%" y="-10%" width="120%" height="120%">
+  <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="7" result="n"/>
+  <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1.1 1.55" result="m"/>
+  <feComposite in="SourceGraphic" in2="m" operator="in" result="t"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="5" result="w"/>
+  <feDisplacementMap in="t" in2="w" scale="3.2"/>
+</filter>
+<filter id="crayon-sm" x="-10%" y="-10%" width="120%" height="120%">
+  <feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves="1" seed="3" result="n"/>
+  <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -0.8 1.6" result="m"/>
+  <feComposite in="SourceGraphic" in2="m" operator="in" result="t"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="5" result="w"/>
+  <feDisplacementMap in="t" in2="w" scale="2"/>
+</filter>
+<filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
+</defs>
+<symbol id="head-dog" viewBox="-36 -70 72 74"><g filter="url(#crayon-sm)">
+      <path d="M-24 -48 Q-34 -46 -32 -26 Q-30 -12 -22 -16 Z" fill="#9a6a3f" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M24 -48 Q34 -46 32 -26 Q30 -12 22 -16 Z" fill="#9a6a3f" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M-22 -50 Q0 -58 22 -50 Q27 -30 21 -8 Q0 2 -21 -8 Q-27 -30 -22 -50 Z" fill="#e8b179" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M-11 -22 Q0 -30 11 -22 Q12 -6 0 -5 Q-12 -6 -11 -22 Z" fill="#fbe8cf" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="-9" cy="-32" r="2.4" fill="#3a3631"/><circle cx="9" cy="-32" r="2.4" fill="#3a3631"/><path d="M-3.5 -21 h7 l-3.5 4 Z" fill="#3a3631" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M0 -17 v3 M-4 -12 q4 3 8 0" fill="none" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="-16" cy="-22" rx="5" ry="3" fill="#f7b9c4"/><ellipse cx="16" cy="-22" rx="5" ry="3" fill="#f7b9c4"/></g></symbol>
+<symbol id="head-cat" viewBox="-36 -70 72 74"><g filter="url(#crayon-sm)">
+      <path d="M-24 -40 L-22 -64 L-6 -52 Z" fill="#f2c14e" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><path d="M24 -40 L22 -64 L6 -52 Z" fill="#f2c14e" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M-25 -48 Q-24 -56 0 -55 Q24 -56 25 -48 Q28 -24 22 -10 Q0 -2 -22 -10 Q-28 -24 -25 -48 Z" fill="#f6cd5c" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M-6 -54 v6 M0 -55 v7 M6 -54 v6" stroke="#c9902d" stroke-width="1.9" stroke-linecap="round"/>
+      <circle cx="-10" cy="-32" r="2.4" fill="#3a3631"/><circle cx="10" cy="-32" r="2.4" fill="#3a3631"/><path d="M-2.5 -24 h5 l-2.5 3 Z" fill="#e57c8f" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M0 -21 q-3 4 -6 1 M0 -21 q3 4 6 1" fill="none" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M-30 -26 h7 M-30 -21 h7 M23 -26 h7 M23 -21 h7" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.3"/><ellipse cx="-17" cy="-20" rx="5" ry="3" fill="#f7b9c4"/><ellipse cx="17" cy="-20" rx="5" ry="3" fill="#f7b9c4"/></g></symbol>
+<symbol id="head-rabbit" viewBox="-40 -94 80 98"><g filter="url(#crayon-sm)">
+      <path d="M-14 -46 Q-20 -88 -9 -90 Q0 -88 -4 -48 Z" fill="#fffaf1" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><path d="M14 -46 Q20 -88 9 -90 Q0 -88 4 -48 Z" fill="#fffaf1" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M-11 -54 Q-14 -80 -9 -82 Q-5 -80 -7 -54 Z" fill="#f6b3bf"/><path d="M11 -54 Q14 -80 9 -82 Q5 -80 7 -54 Z" fill="#f6b3bf"/>
+      <path d="M-20 -46 Q0 -56 20 -46 Q25 -24 18 -8 Q0 0 -18 -8 Q-25 -24 -20 -46 Z" fill="#fffaf1" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="-8" cy="-30" r="2.4" fill="#3a3631"/><circle cx="8" cy="-30" r="2.4" fill="#3a3631"/><path d="M-2.5 -22 h5 l-2.5 3 Z" fill="#ee8fa0" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M0 -19 q-3 3 -5 1 M0 -19 q3 3 5 1" fill="none" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="-14" cy="-20" rx="5" ry="3" fill="#f7b9c4"/><ellipse cx="14" cy="-20" rx="5" ry="3" fill="#f7b9c4"/></g></symbol>
+<symbol id="head-hamster" viewBox="-36 -70 72 74"><g filter="url(#crayon-sm)">
+      <circle cx="-17" cy="-47" r="6.5" fill="#e9a96a" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><circle cx="17" cy="-47" r="6.5" fill="#e9a96a" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M-24 -42 Q0 -56 24 -42 Q29 -22 22 -7 Q0 3 -22 -7 Q-29 -22 -24 -42 Z" fill="#efb578" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M-24 -20 Q0 -32 24 -20 Q20 -6 0 -3 Q-20 -6 -24 -20 Z" fill="#fff6e8" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="-9" cy="-31" r="2.4" fill="#3a3631"/><circle cx="9" cy="-31" r="2.4" fill="#3a3631"/><path d="M-2 -23 h4 l-2 2.5 Z" fill="#ee8fa0" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M0 -20.5 q-3 3 -5 1 M0 -20.5 q3 3 5 1" fill="none" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <ellipse cx="-17" cy="-17" rx="6" ry="4" fill="#f7b9c4"/><ellipse cx="17" cy="-17" rx="6" ry="4" fill="#f7b9c4"/></g></symbol>
+<symbol id="head-guineapig" viewBox="-36 -70 72 74"><g filter="url(#crayon-sm)">
+      <ellipse cx="-21" cy="-40" rx="7" ry="5" fill="#f3d2b0" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" transform="rotate(-25 -21 -40)"/>
+      <ellipse cx="21" cy="-40" rx="7" ry="5" fill="#f3d2b0" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" transform="rotate(25 21 -40)"/>
+      <path d="M-28 -30 Q-26 -48 0 -48 Q26 -48 28 -30 Q30 -12 18 -6 Q0 0 -18 -6 Q-30 -12 -28 -30 Z" fill="#fffaf1" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M-27 -36 Q-24 -47 -6 -47 Q-4 -34 -10 -22 Q-20 -18 -28 -24 Z" fill="#c98648"/>
+      <path d="M27 -34 Q24 -46 12 -47 Q8 -38 14 -26 Q22 -22 28 -26 Z" fill="#3a3631" opacity=".85"/>
+      <path d="M-28 -30 Q-26 -48 0 -48 Q26 -48 28 -30 Q30 -12 18 -6 Q0 0 -18 -6 Q-30 -12 -28 -30 Z" fill="none" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="-11" cy="-29" r="2.4" fill="#3a3631"/><circle cx="11" cy="-29" r="2.4" fill="#3a3631"/><path d="M-2.5 -21 h5 l-2.5 3 Z" fill="#ee8fa0" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M0 -18 q-3 3 -5 1 M0 -18 q3 3 5 1" fill="none" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="-17" cy="-17" rx="5" ry="3" fill="#f7b9c4"/><ellipse cx="17" cy="-17" rx="5" ry="3" fill="#f7b9c4"/></g></symbol>
+<symbol id="head-puppy" viewBox="-36 -70 72 74"><g filter="url(#crayon-sm)">
+      <path d="M-20 -44 Q-34 -44 -32 -24 Q-30 -12 -21 -17 Z" fill="#4a3f38" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M20 -44 Q34 -44 32 -24 Q30 -12 21 -17 Z" fill="#fffaf1" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M-21 -46 Q0 -56 21 -46 Q26 -28 20 -9 Q0 0 -20 -9 Q-26 -28 -21 -46 Z" fill="#fffaf1" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M2 -52 Q14 -54 18 -44 Q17 -34 8 -33 Q2 -38 2 -52 Z" fill="#d9a066"/>
+      <circle cx="-8" cy="-31" r="2.4" fill="#3a3631"/><circle cx="9" cy="-31" r="2.4" fill="#3a3631"/><ellipse cx="0" cy="-21" rx="3.4" ry="2.5" fill="#3a3631"/>
+      <path d="M0 -18.5 v2.5 M-4 -14 q4 3 8 0" fill="none" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M-2 -13 q2 6 4 0" fill="#f28a9b" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.4"/><ellipse cx="-15" cy="-20" rx="5" ry="3" fill="#f7b9c4"/><ellipse cx="15" cy="-20" rx="5" ry="3" fill="#f7b9c4"/></g></symbol>
+<symbol id="head-parakeet" viewBox="-36 -70 72 74"><g filter="url(#crayon-sm)">
+      <path d="M-4 -56 Q0 -66 6 -58 Q10 -66 14 -54" fill="#8fd16f" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M-22 -36 Q-22 -56 0 -56 Q22 -56 22 -36 Q24 -16 14 -7 Q0 0 -14 -7 Q-24 -16 -22 -36 Z" fill="#8fd16f" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M-18 -30 Q-16 -50 0 -50 Q16 -50 18 -30 Q16 -12 0 -9 Q-16 -12 -18 -30 Z" fill="#f7e27c" stroke="none"/>
+      <path d="M-10 -50 q3 -2 6 0 M2 -51 q3 -2 6 0 M-14 -45 q3 -2 6 0 M8 -45 q3 -2 6 0" fill="none" stroke="#3a3631" stroke-width="1.3" stroke-linecap="round"/>
+      <circle cx="-9" cy="-33" r="2.4" fill="#3a3631"/><circle cx="9" cy="-33" r="2.4" fill="#3a3631"/>
+      <path d="M-4 -28 Q0 -31 4 -28 Q4 -21 0 -18 Q-4 -21 -4 -28 Z" fill="#f2a64e" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="-7" cy="-14" r="2.2" fill="#5b84c9"/><circle cx="7" cy="-14" r="2.2" fill="#5b84c9"/>
+      <ellipse cx="-15" cy="-24" rx="5" ry="3" fill="#f7b9c4"/><ellipse cx="15" cy="-24" rx="5" ry="3" fill="#f7b9c4"/></g></symbol>
+<symbol id="ico-paw" viewBox="0 0 24 24"><g fill="currentColor"><ellipse cx="6" cy="9" rx="2.2" ry="2.8"/><ellipse cx="10" cy="5.5" rx="2.2" ry="2.8"/><ellipse cx="14.5" cy="5.5" rx="2.2" ry="2.8"/><ellipse cx="18.5" cy="9" rx="2.2" ry="2.8"/><path d="M12.2 11c-3 0-6.2 4.3-6.2 6.8 0 2 1.6 2.7 3 2.7 1.3 0 2.1-.7 3.2-.7s1.9.7 3.2.7c1.4 0 3-.7 3-2.7 0-2.5-3.2-6.8-6.2-6.8z"/></g></symbol>
+<symbol id="ico-house" viewBox="0 0 24 24"><g stroke="#262421" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 L12 4 L20 11 Z" fill="#f2a7b5"/><path d="M6 11 h12 v9 h-12 Z" fill="#fff"/><path d="M10.5 20 v-5 h3 v5" fill="#8cc66a"/></g></symbol>
+<symbol id="ico-clock" viewBox="0 0 24 24"><g stroke="#262421" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><circle cx="12" cy="12" r="8.5"/><path d="M12 7 v5 l3.5 2"/></g></symbol>
+<symbol id="ico-pin" viewBox="0 0 24 24"><g stroke="#262421" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M12 21 C7 15 5.5 12 5.5 9.5 A6.5 6.5 0 0 1 18.5 9.5 C18.5 12 17 15 12 21 Z"/><circle cx="12" cy="9.5" r="2.3"/></g></symbol>
+<symbol id="ico-folder" viewBox="0 0 24 24"><g stroke="#262421" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3.5 7 h6 l2 2 h9 v10 h-17 Z" fill="#f8d96b"/></g></symbol>
+<symbol id="ico-link" viewBox="0 0 24 24"><g stroke="#262421" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M10 14 a4 4 0 0 0 5.6 0 l3 -3 a4 4 0 0 0 -5.6 -5.6 l-1 1"/><path d="M14 10 a4 4 0 0 0 -5.6 0 l-3 3 a4 4 0 0 0 5.6 5.6 l1 -1"/></g></symbol>
+
+        </svg>
+        <div class="page">
+            <nav class="tabs" aria-label="Pawprint">
+                <a class="tab on" href="/" aria-current="page"><svg class="ico"><use href="#ico-paw" /></svg>Find a lost pet</a>
+                <a class="tab" href="/explore"><svg class="ico"><use href="#ico-folder" /></svg>Explore shelter data</a>
+            </nav>
+            <header class="poster">
+                <svg class="clouds" viewBox="0 0 260 150" aria-hidden="true" filter="url(#wobble)"><g stroke="#262421" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="190" cy="92" r="26" fill="#f8d96b"/>
+  <path d="M190 52 v-10 M190 132 v10 M150 92 h-10 M230 92 h10 M162 64 l-7 -7 M218 120 l7 7 M218 64 l7 -7 M162 120 l-7 7" fill="none"/>
+  <circle cx="181" cy="88" r="2.4" fill="#262421" stroke="none"/><circle cx="199" cy="88" r="2.4" fill="#262421" stroke="none"/>
+  <path d="M182 98 q8 7 16 0" fill="none"/>
+  <circle cx="175" cy="97" r="3.4" fill="#f5a3b0" stroke="none"/><circle cx="205" cy="97" r="3.4" fill="#f5a3b0" stroke="none"/>
+  <path d="M60 30 q5 -6 10 0 q5 -6 10 0 M96 52 q4 -5 8 0 q4 -5 8 0" fill="none" stroke-width="2"/>
+</g><g fill="#fff" stroke="#262421" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M20 60 q-14 -2 -10 -16 q4 -12 18 -8 q4 -18 24 -14 q16 3 16 18 q14 -2 16 10 q2 12 -12 12 Z"/>
+  <path d="M160 42 q-10 -1 -8 -12 q3 -9 13 -6 q3 -13 18 -10 q12 2 12 13 q10 -1 12 8 q1 9 -9 9 Z"/>
+</g></svg>
+                <div class="poster-top">
+                    <div>
+                        <div class="title wordmark"><span class="g">Paw</span><span class="r">print</span></div>
+                        <p class="hand club">lost pet finder</p>
+                        <div class="note">
+                            <h1>Lost your pet in Austin? Let's check the shelter's records.</h1>
+                            <p>
+                                Describe your pet the way you'd describe it to a neighbor. We search the
+                                <strong>Austin Animal Center's intake records</strong> for animals that could be yours,
+                                even when the shelter wrote it down differently ("black lab" vs. "Labrador Retriever").
+                                <strong>Strays are held for only 72 hours</strong>, so call or visit soon.
+                            </p>
+                        </div>
+                    </div>
+                    <form class="card ask" id="ask">
+                        <div class="title ask-title"><span class="g">Find</span> <span class="r">my pet</span></div>
+                        <label for="message" class="hand">what does your pet look like, and when and where did it go missing?</label>
+                        <textarea id="message" rows="3" autocomplete="off" placeholder="e.g. My brindle pit bull went missing on October 25 near ZIP 78702. She's about 5 and has some white on her chest."></textarea>
+                        <div class="ask-actions">
+                            <button id="send" class="btn" type="submit">Search</button>
+                            <button type="button" id="new-search" class="hand new-chat" hidden>start a new search</button>
+                        </div>
+                        <p class="hand examples-label">or try one of these</p>
+                        <div class="examples" id="examples" aria-label="Example searches">
+                            <button type="button">My brindle pit bull went missing on October 25 near ZIP 78702. She's about 5 and has some white on her chest.</button>
+                            <button type="button">Our gray cat got out on October 25 near 78723. He's about a year old.</button>
+                            <button type="button">My little white maltese ran off on November 1 around 78744. He's 2.</button>
+                            <button type="button" class="vague" title="Missing the date on purpose: the finder asks">I lost my dog, please help</button>
+                        </div>
+                    </form>
+                </div>
+                <svg class="scene" viewBox="0 48 1200 292" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <g filter="url(#wobble)">
+  <path d="M-10 150 Q180 92 380 128 Q560 160 720 110 Q920 52 1210 118 V350 H-10 Z" fill="#7cc45f" stroke="#262421" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <g transform="translate(150 66)">
+    <path d="M0 42 L36 12 L72 42 Z" fill="#f2a7b5" stroke="#262421" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="6" y="42" width="60" height="46" fill="#fffaf1" stroke="#262421" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="16" y="54" width="14" height="13" fill="#b7dcf5" stroke="#262421" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M23 54 v13 M16 60.5 h14" stroke="#262421" stroke-width="1.6"/>
+    <rect x="40" y="58" width="14" height="30" fill="#f2c14e" stroke="#262421" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <g stroke="#262421" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M286 108 v26" fill="none"/><circle cx="286" cy="94" r="15" fill="#5aa64a"/><path d="M314 112 v22" fill="none"/><circle cx="314" cy="100" r="12" fill="#5aa64a"/></g>
+  <g stroke="#262421" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M1056 92 v24" fill="none"/><circle cx="1056" cy="80" r="13" fill="#5aa64a"/></g>
+  <path d="M-10 230 Q300 176 620 196 Q900 214 1210 168 V350 H-10 Z" fill="#95d36d" stroke="#262421" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <g fill="#3f8f45"><path d="M90 268 l4 -10 l4 10 M210 300 l4 -10 l4 10 M1120 250 l4 -10 l4 10 M300 318 l4 -10 l4 10"/></g>
+  <g stroke="#262421" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M64 300 v-16" fill="none"/><circle cx="64" cy="280" r="6" fill="#f8d96b"/><path d="M1150 300 v-14" fill="none"/><circle cx="1150" cy="282" r="6" fill="#f2a7b5"/></g>
+  <path d="M540 230 L1090 214 L1160 334 L455 340 Z" fill="#f8d96b" stroke="#262421" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M630 227 L600 338 M720 224 L704 337 M810 222 L806 336 M900 219 L910 336 M990 217 L1012 335 M520 262 L1110 250 M492 300 L1134 292" stroke="#e9b93a" stroke-width="5" fill="none"/>
+  <path d="M540 230 L1090 214 L1160 334 L455 340 Z" fill="none" stroke="#262421" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <g filter="url(#crayon)">
+<g transform="translate(772 290) scale(1.1224)"><g transform="translate(0 -82.7)"><path d="M-13 49 v20.7 h11 v-20.7 Z" fill="#4f6b8f" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><path d="M2 49 v20.7 h11 v-20.7 Z" fill="#4f6b8f" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="-8" cy="73.1" rx="10" ry="5" fill="#ffffff" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="8" cy="73.1" rx="10" ry="5" fill="#ffffff" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><path d="M-15 2 Q-17 26.5 -16 53 h32 Q17 26.5 15 2 Z" fill="#e2553f" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><path d="M-14 8 Q-26 23.85 -22 38.16" fill="none" stroke="#3a3631" stroke-width="8.9" stroke-linecap="round"/><path d="M-14 8 Q-26 23.85 -22 38.16" fill="none" stroke="#e2553f" stroke-width="7" stroke-linecap="round"/><path d="M14 8 Q26 23.85 22 38.16" fill="none" stroke="#3a3631" stroke-width="8.9" stroke-linecap="round"/><path d="M14 8 Q26 23.85 22 38.16" fill="none" stroke="#e2553f" stroke-width="7" stroke-linecap="round"/><g transform="translate(14 18) rotate(8)"><rect width="18" height="22" rx="2" fill="#c98b55" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><rect x="3" y="4" width="12" height="15" fill="#fff"/><path d="M5 9 h8 M5 13 h6" stroke="#3a3631" stroke-width="1.3"/></g><g transform="translate(0 9) scale(1.05)">
+      <path d="M-24 -48 Q-34 -46 -32 -26 Q-30 -12 -22 -16 Z" fill="#9a6a3f" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M24 -48 Q34 -46 32 -26 Q30 -12 22 -16 Z" fill="#9a6a3f" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M-22 -50 Q0 -58 22 -50 Q27 -30 21 -8 Q0 2 -21 -8 Q-27 -30 -22 -50 Z" fill="#e8b179" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M-11 -22 Q0 -30 11 -22 Q12 -6 0 -5 Q-12 -6 -11 -22 Z" fill="#fbe8cf" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="-9" cy="-32" r="2.4" fill="#3a3631"/><circle cx="9" cy="-32" r="2.4" fill="#3a3631"/><path d="M-3.5 -21 h7 l-3.5 4 Z" fill="#3a3631" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M0 -17 v3 M-4 -12 q4 3 8 0" fill="none" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="-16" cy="-22" rx="5" ry="3" fill="#f7b9c4"/><ellipse cx="16" cy="-22" rx="5" ry="3" fill="#f7b9c4"/></g></g></g>
+<g transform="translate(905 300) scale(1.1224)"><g transform="translate(0 -82.7)"><path d="M-13 49 v20.7 h11 v-20.7 Z" fill="#7fa8e0" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><path d="M2 49 v20.7 h11 v-20.7 Z" fill="#7fa8e0" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="-8" cy="73.1" rx="10" ry="5" fill="#ffffff" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="8" cy="73.1" rx="10" ry="5" fill="#ffffff" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><path d="M-14 2 L14 2 L26 55 Q0 63 -26 55 Z" fill="#7fa8e0" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><path d="M-14 2 h28 l2 23.85 h-32 Z" fill="#f8d96b" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><circle cx="-14" cy="39.75" r="2.2" fill="#fff"/><circle cx="-4" cy="39.75" r="2.2" fill="#fff"/><circle cx="6" cy="39.75" r="2.2" fill="#fff"/><circle cx="16" cy="39.75" r="2.2" fill="#fff"/><path d="M-14 8 Q-26 23.85 -22 38.16" fill="none" stroke="#3a3631" stroke-width="8.9" stroke-linecap="round"/><path d="M-14 8 Q-26 23.85 -22 38.16" fill="none" stroke="#f8d96b" stroke-width="7" stroke-linecap="round"/><path d="M14 8 Q26 23.85 22 38.16" fill="none" stroke="#3a3631" stroke-width="8.9" stroke-linecap="round"/><path d="M14 8 Q26 23.85 22 38.16" fill="none" stroke="#f8d96b" stroke-width="7" stroke-linecap="round"/><g transform="translate(-30 16)"><rect width="22" height="17" rx="2" fill="#e2553f" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><path d="M4 4 h14" stroke="#fff" stroke-width="2"/></g><g transform="translate(0 9) scale(1.05)">
+      <path d="M-14 -46 Q-20 -88 -9 -90 Q0 -88 -4 -48 Z" fill="#fffaf1" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><path d="M14 -46 Q20 -88 9 -90 Q0 -88 4 -48 Z" fill="#fffaf1" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M-11 -54 Q-14 -80 -9 -82 Q-5 -80 -7 -54 Z" fill="#f6b3bf"/><path d="M11 -54 Q14 -80 9 -82 Q5 -80 7 -54 Z" fill="#f6b3bf"/>
+      <path d="M-20 -46 Q0 -56 20 -46 Q25 -24 18 -8 Q0 0 -18 -8 Q-25 -24 -20 -46 Z" fill="#fffaf1" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="-8" cy="-30" r="2.4" fill="#3a3631"/><circle cx="8" cy="-30" r="2.4" fill="#3a3631"/><path d="M-2.5 -22 h5 l-2.5 3 Z" fill="#ee8fa0" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M0 -19 q-3 3 -5 1 M0 -19 q3 3 5 1" fill="none" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="-14" cy="-20" rx="5" ry="3" fill="#f7b9c4"/><ellipse cx="14" cy="-20" rx="5" ry="3" fill="#f7b9c4"/></g></g></g>
+<g transform="translate(625 322) scale(1.22)"><g transform="translate(0 -82.7)"><path d="M-13 49 v20.7 h11 v-20.7 Z" fill="#5b7fc7" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><path d="M2 49 v20.7 h11 v-20.7 Z" fill="#5b7fc7" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="-8" cy="73.1" rx="10" ry="5" fill="#f2c14e" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="8" cy="73.1" rx="10" ry="5" fill="#f2c14e" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><path d="M-15 2 Q-17 26.5 -16 53 h32 Q17 26.5 15 2 Z" fill="#ffffff" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><path d="M-14 8 Q-26 23.85 -22 38.16" fill="none" stroke="#3a3631" stroke-width="8.9" stroke-linecap="round"/><path d="M-14 8 Q-26 23.85 -22 38.16" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/><path d="M14 8 Q26 23.85 22 38.16" fill="none" stroke="#3a3631" stroke-width="8.9" stroke-linecap="round"/><path d="M14 8 Q26 23.85 22 38.16" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/><g transform="translate(-28 20) rotate(-10)"><rect width="20" height="15" rx="1.5" fill="#fff" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><path d="M4 5 h12 M4 9 h9" stroke="#3a3631" stroke-width="1.3"/></g><g transform="translate(0 9) scale(1.05)">
+      <path d="M-24 -40 L-22 -64 L-6 -52 Z" fill="#f2c14e" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><path d="M24 -40 L22 -64 L6 -52 Z" fill="#f2c14e" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M-25 -48 Q-24 -56 0 -55 Q24 -56 25 -48 Q28 -24 22 -10 Q0 -2 -22 -10 Q-28 -24 -25 -48 Z" fill="#f6cd5c" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M-6 -54 v6 M0 -55 v7 M6 -54 v6" stroke="#c9902d" stroke-width="1.9" stroke-linecap="round"/>
+      <circle cx="-10" cy="-32" r="2.4" fill="#3a3631"/><circle cx="10" cy="-32" r="2.4" fill="#3a3631"/><path d="M-2.5 -24 h5 l-2.5 3 Z" fill="#e57c8f" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M0 -21 q-3 4 -6 1 M0 -21 q3 4 6 1" fill="none" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M-30 -26 h7 M-30 -21 h7 M23 -26 h7 M23 -21 h7" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.3"/><ellipse cx="-17" cy="-20" rx="5" ry="3" fill="#f7b9c4"/><ellipse cx="17" cy="-20" rx="5" ry="3" fill="#f7b9c4"/></g></g></g>
+<g transform="translate(1045 326) scale(1.22)"><g transform="translate(0 -82.7)"><path d="M-13 49 v20.7 h11 v-20.7 Z" fill="#c9493a" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><path d="M2 49 v20.7 h11 v-20.7 Z" fill="#c9493a" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="-8" cy="73.1" rx="10" ry="5" fill="#ffffff" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="8" cy="73.1" rx="10" ry="5" fill="#ffffff" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><path d="M-15 2 Q-17 26.5 -16 53 h32 Q17 26.5 15 2 Z" fill="#a9cf8e" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><path d="M-14 8 Q-26 23.85 -22 38.16" fill="none" stroke="#3a3631" stroke-width="8.9" stroke-linecap="round"/><path d="M-14 8 Q-26 23.85 -22 38.16" fill="none" stroke="#a9cf8e" stroke-width="7" stroke-linecap="round"/><path d="M14 8 Q26 23.85 22 38.16" fill="none" stroke="#3a3631" stroke-width="8.9" stroke-linecap="round"/><path d="M14 8 Q26 23.85 22 38.16" fill="none" stroke="#a9cf8e" stroke-width="7" stroke-linecap="round"/><g transform="translate(22 24)"><circle r="8" fill="#d9eefb" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><path d="M5 6 l7 8" stroke="#3a3631" stroke-width="3.5" stroke-linecap="round"/></g><g transform="translate(0 9) scale(1.05)">
+      <circle cx="-17" cy="-47" r="6.5" fill="#e9a96a" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><circle cx="17" cy="-47" r="6.5" fill="#e9a96a" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M-24 -42 Q0 -56 24 -42 Q29 -22 22 -7 Q0 3 -22 -7 Q-29 -22 -24 -42 Z" fill="#efb578" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M-24 -20 Q0 -32 24 -20 Q20 -6 0 -3 Q-20 -6 -24 -20 Z" fill="#fff6e8" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="-9" cy="-31" r="2.4" fill="#3a3631"/><circle cx="9" cy="-31" r="2.4" fill="#3a3631"/><path d="M-2 -23 h4 l-2 2.5 Z" fill="#ee8fa0" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M0 -20.5 q-3 3 -5 1 M0 -20.5 q3 3 5 1" fill="none" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <ellipse cx="-17" cy="-17" rx="6" ry="4" fill="#f7b9c4"/><ellipse cx="17" cy="-17" rx="6" ry="4" fill="#f7b9c4"/></g></g></g>
+<g transform="translate(470 332) scale(1.159)"><g transform="translate(0 -82.7)"><path d="M-13 49 v20.7 h11 v-20.7 Z" fill="#8e6343" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><path d="M2 49 v20.7 h11 v-20.7 Z" fill="#8e6343" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="-8" cy="73.1" rx="10" ry="5" fill="#f2c14e" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="8" cy="73.1" rx="10" ry="5" fill="#f2c14e" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><path d="M-15 2 Q-17 26.5 -16 53 h32 Q17 26.5 15 2 Z" fill="#b7dcf5" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><path d="M-14 8 Q-26 23.85 -22 38.16" fill="none" stroke="#3a3631" stroke-width="8.9" stroke-linecap="round"/><path d="M-14 8 Q-26 23.85 -22 38.16" fill="none" stroke="#b7dcf5" stroke-width="7" stroke-linecap="round"/><path d="M14 8 Q26 23.85 22 38.16" fill="none" stroke="#3a3631" stroke-width="8.9" stroke-linecap="round"/><path d="M14 8 Q26 23.85 22 38.16" fill="none" stroke="#b7dcf5" stroke-width="7" stroke-linecap="round"/><g transform="translate(18 20) rotate(25)"><rect width="6" height="26" fill="#f2c14e" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><path d="M0 26 l3 7 l3 -7 Z" fill="#fbe2c2" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></g><g transform="translate(0 9) scale(1.05)">
+      <path d="M-4 -56 Q0 -66 6 -58 Q10 -66 14 -54" fill="#8fd16f" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M-22 -36 Q-22 -56 0 -56 Q22 -56 22 -36 Q24 -16 14 -7 Q0 0 -14 -7 Q-24 -16 -22 -36 Z" fill="#8fd16f" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M-18 -30 Q-16 -50 0 -50 Q16 -50 18 -30 Q16 -12 0 -9 Q-16 -12 -18 -30 Z" fill="#f7e27c" stroke="none"/>
+      <path d="M-10 -50 q3 -2 6 0 M2 -51 q3 -2 6 0 M-14 -45 q3 -2 6 0 M8 -45 q3 -2 6 0" fill="none" stroke="#3a3631" stroke-width="1.3" stroke-linecap="round"/>
+      <circle cx="-9" cy="-33" r="2.4" fill="#3a3631"/><circle cx="9" cy="-33" r="2.4" fill="#3a3631"/>
+      <path d="M-4 -28 Q0 -31 4 -28 Q4 -21 0 -18 Q-4 -21 -4 -28 Z" fill="#f2a64e" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="-7" cy="-14" r="2.2" fill="#5b84c9"/><circle cx="7" cy="-14" r="2.2" fill="#5b84c9"/>
+      <ellipse cx="-15" cy="-24" rx="5" ry="3" fill="#f7b9c4"/><ellipse cx="15" cy="-24" rx="5" ry="3" fill="#f7b9c4"/></g></g></g>
+<g transform="translate(345 334) scale(1.098)"><g transform="translate(0 -82.7)"><path d="M-13 49 v20.7 h11 v-20.7 Z" fill="#5b7fc7" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><path d="M2 49 v20.7 h11 v-20.7 Z" fill="#5b7fc7" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="-8" cy="73.1" rx="10" ry="5" fill="#ffffff" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="8" cy="73.1" rx="10" ry="5" fill="#ffffff" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><path d="M-15 2 Q-17 26.5 -16 53 h32 Q17 26.5 15 2 Z" fill="#f2a7b5" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><path d="M-14 8 Q-26 23.85 -22 38.16" fill="none" stroke="#3a3631" stroke-width="8.9" stroke-linecap="round"/><path d="M-14 8 Q-26 23.85 -22 38.16" fill="none" stroke="#f2a7b5" stroke-width="7" stroke-linecap="round"/><path d="M14 8 Q26 23.85 22 38.16" fill="none" stroke="#3a3631" stroke-width="8.9" stroke-linecap="round"/><path d="M14 8 Q26 23.85 22 38.16" fill="none" stroke="#f2a7b5" stroke-width="7" stroke-linecap="round"/><g transform="translate(-18 22)"><rect width="36" height="22" rx="2" fill="#cfd6e3" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><rect x="4" y="4" width="28" height="14" fill="#b7dcf5"/></g><g transform="translate(0 9) scale(1.05)">
+      <ellipse cx="-21" cy="-40" rx="7" ry="5" fill="#f3d2b0" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" transform="rotate(-25 -21 -40)"/>
+      <ellipse cx="21" cy="-40" rx="7" ry="5" fill="#f3d2b0" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" transform="rotate(25 21 -40)"/>
+      <path d="M-28 -30 Q-26 -48 0 -48 Q26 -48 28 -30 Q30 -12 18 -6 Q0 0 -18 -6 Q-30 -12 -28 -30 Z" fill="#fffaf1" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M-27 -36 Q-24 -47 -6 -47 Q-4 -34 -10 -22 Q-20 -18 -28 -24 Z" fill="#c98648"/>
+      <path d="M27 -34 Q24 -46 12 -47 Q8 -38 14 -26 Q22 -22 28 -26 Z" fill="#3a3631" opacity=".85"/>
+      <path d="M-28 -30 Q-26 -48 0 -48 Q26 -48 28 -30 Q30 -12 18 -6 Q0 0 -18 -6 Q-30 -12 -28 -30 Z" fill="none" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="-11" cy="-29" r="2.4" fill="#3a3631"/><circle cx="11" cy="-29" r="2.4" fill="#3a3631"/><path d="M-2.5 -21 h5 l-2.5 3 Z" fill="#ee8fa0" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M0 -18 q-3 3 -5 1 M0 -18 q3 3 5 1" fill="none" stroke="#3a3631" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="-17" cy="-17" rx="5" ry="3" fill="#f7b9c4"/><ellipse cx="17" cy="-17" rx="5" ry="3" fill="#f7b9c4"/></g></g></g>
+  </g>
+</svg>
+            </header>
+
+            <div class="workspace">
+                <main>
+                    <div class="thread" id="thread" aria-live="polite"></div>
+                    <section id="results" hidden>
+                        <div class="results-head">
+                            <div class="title"><span class="g">Possible</span> <span class="r">matches</span></div>
+                            <span class="hand" id="results-note"></span>
+                        </div>
+                        <div class="matches" id="matches"></div>
+                    </section>
+                    <section class="card approval" id="approval" hidden>
+                        <div class="approval-head"><span class="stamp">needs<br />your ok</span>
+                            <div><div class="title">Check this inquiry</div>
+                            <p>Edit anything you like. Nothing is sent: approving gives you the text and the shelter's contact details.</p></div>
+                        </div>
+                        <textarea id="draft" rows="12"></textarea>
+                        <div class="ask-actions">
+                            <button type="button" class="btn ok" id="approve">Approve</button>
+                            <button type="button" class="btn plain" id="cancel">Cancel</button>
+                        </div>
+                    </section>
+                    <section class="card ready" id="ready" hidden>
+                        <div class="approval-head"><span class="stamp ok">ready<br />to send</span>
+                            <div><div class="title">Your inquiry</div>
+                            <p>Pawprint hasn't sent anything. Call, email or bring this to the shelter.</p></div>
+                        </div>
+                        <pre id="final"></pre>
+                        <div class="ask-actions">
+                            <button type="button" class="btn ok" id="copy">Copy</button>
+                            <button type="button" class="btn plain" id="download">Download .txt</button>
+                        </div>
+                    </section>
+                </main>
+
+                <aside>
+                    <div class="card side">
+                        <div class="title side-title"><span class="g">The</span> <span class="r">shelter</span></div>
+                        <ul class="facts" id="shelter">
+                            <li><svg class="ico"><use href="#ico-house" /></svg><span>Austin Animal Center<br />7201 Levander Loop, Bldg. A, Austin, TX 78702</span></li>
+                            <li><svg class="ico"><use href="#ico-pin" /></svg><span>Reclaim line <b>512-978-0556</b><br /><a href="mailto:animal.reclaim@austintexas.gov">animal.reclaim@austintexas.gov</a></span></li>
+                            <li><svg class="ico"><use href="#ico-clock" /></svg><span><b>Strays are held 72 hours.</b> Reclaim desk opens daily at 11 a.m.; call to confirm closing time.</span></li>
+                            <li><svg class="ico"><use href="#ico-paw" /></svg><span>Bring your photo ID and proof the pet is yours (vet records or photos).</span></li>
+                            <li><svg class="ico"><use href="#ico-link" /></svg><span><a href="https://austintexaslostandfound.shelterbuddy.com/search/?s=found&newsearch=yes" target="_blank" rel="noopener">Shelter's live found-pet list</a> &middot; <a href="https://www.austintexas.gov/animal-services/lost-and-found-pets" target="_blank" rel="noopener">Lost &amp; Found</a></span></li>
+                        </ul>
+                    </div>
+                    <details class="card side how" id="how">
+                        <summary class="hand">how did we search?</summary>
+                        <p>One AI agent reads your message and searches the shelter's intake records: keyword search
+                        (BM25) and meaning search (embeddings), merged with Reciprocal Rank Fusion, then an AI
+                        double-check of the top results. Sex, age, place and timing nudge the ranking but never rule an
+                        animal out.</p>
+                        <ul class="facts" id="search-facts"><li>No search yet.</li></ul>
+                    </details>
+                    <p class="hand records-note" id="records-note"></p>
+                </aside>
+            </div>
+
+            <footer>
+                <svg><use href="#ico-paw" /></svg>
+                <span>Matches come from the shelter's public intake records, which staff fill in by eye. Only the shelter
+                can confirm an animal is yours, and a record may be out of date: always call before you go.
+                Pawprint never contacts the shelter for you.</span>
+            </footer>
+        </div>
+
+        <script>
+            const $ = (id) => document.getElementById(id);
+            const newId = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()));
+            let sessionId = newId();
+            let busy = false;
+
+            function el(tag, cls, text) {
+                const n = document.createElement(tag);
+                if (cls) n.className = cls;
+                if (text !== undefined) n.textContent = text;
+                return n;
+            }
+            function icon(id, cls) {
+                const ns = "http://www.w3.org/2000/svg";
+                const svg = document.createElementNS(ns, "svg");
+                if (cls) svg.setAttribute("class", cls);
+                const use = document.createElementNS(ns, "use");
+                use.setAttribute("href", "#" + id);
+                svg.appendChild(use);
+                return svg;
+            }
+            function bubble(who, text) {
+                const b = el("div", "bubble " + who);
+                if (who === "finder") {
+                    b.appendChild(icon("head-dog", "avatar"));
+                    const body = el("div");
+                    body.append(el("b", "", "Pet Finder"), document.createTextNode(text));
+                    b.appendChild(body);
+                } else {
+                    b.textContent = text;
+                }
+                $("thread").appendChild(b);
+                return b;
+            }
+            function working(text) {
+                const w = el("div", "working");
+                const trail = el("span", "trail");
+                for (let i = 0; i < 4; i++) trail.appendChild(icon("ico-paw"));
+                w.append(trail, document.createTextNode(text));
+                $("thread").appendChild(w);
+                return w;
+            }
+
+            async function post(url, body, waitText) {
+                busy = true;
+                $("send").disabled = true;
+                const w = working(waitText);
+                try {
+                    const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+                    const data = await res.json();
+                    w.remove();
+                    render(data);
+                } catch (e) {
+                    w.remove();
+                    bubble("error", "Something went wrong: " + e);
+                } finally {
+                    busy = false;
+                    $("send").disabled = false;
+                }
+            }
+
+            function send(message) {
+                if (busy || !message.trim()) return;
+                bubble("you", message.trim());
+                $("message").value = "";
+                $("new-search").hidden = false;
+                post("/find/chat", { message: message.trim(), session_id: sessionId }, "checking the shelter's records...");
+            }
+
+            function render(data) {
+                if (data.session_id) sessionId = data.session_id;
+                if (data.response) bubble("finder", data.response);
+                renderMatches(data.matches || [], data.search || {});
+                renderApproval(data.approval);
+                renderReady(data.inquiry);
+                renderSearch(data.search || {});
+                if (data.search && data.search.window && (!data.matches || !data.matches.length)) offerWider(data.search.window);
+            }
+
+            function renderMatches(matches, search) {
+                const box = $("matches");
+                if (!matches.length) { $("results").hidden = true; return; }
+                $("results").hidden = false;
+                $("results-note").textContent = matches.length === 1 ? "1 animal to look at" : matches.length + " animals to look at, closest first";
+                box.replaceChildren(...matches.map(matchCard));
+                $("results").scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+
+            function matchCard(m) {
+                const c = el("article", "card match " + m.match);
+                const top = el("div", "match-top");
+                top.append(icon(m.shelter_description.startsWith("Domestic") || /cat/i.test(m.shelter_description) ? "head-cat" : "head-puppy", "avatar"),
+                    el("h3", "", m.shelter_description), el("span", "badge", m.match === "strong" ? "strong match" : "possible match"));
+                const body = el("div", "match-body");
+                const facts = el("ul", "facts");
+                const fact = (ico, text) => { const li = el("li"); li.append(icon(ico, "ico"), el("span", "", text)); return li; };
+                facts.append(fact("ico-paw", m.sex + " · " + m.age), fact("ico-clock", "Taken in " + m.intake_date),
+                    fact("ico-pin", m.found_zip ? "Found near ZIP " + m.found_zip : "Where found: not recorded"));
+                body.appendChild(facts);
+                if (m.why) { const p = el("p", "why"); p.append(el("b", "", "Why it fits: "), document.createTextNode(m.why)); body.appendChild(p); }
+                if (m.differences) { const p = el("p", "diff"); p.append(el("b", "", "What's different: "), document.createTextNode(m.differences)); body.appendChild(p); }
+                const st = el("p", "status"); st.append(el("b", "", "Last known status: "), document.createTextNode(m.last_known_status));
+                body.appendChild(st);
+                body.appendChild(el("p", "hand", "Animal ID " + m.animal_id));
+                // The open data has no photos: send the owner to the shelter's own list, which does
+                const photo = el("p", "photo-hint");
+                const live = el("a", "", "the shelter's live found-pet list");
+                live.href = "https://austintexaslostandfound.shelterbuddy.com/search/?s=found&newsearch=yes";
+                live.target = "_blank"; live.rel = "noopener";
+                photo.append(document.createTextNode("Want to see a photo? Search "), live,
+                    document.createTextNode(" for Animal ID " + m.animal_id + ", or call 512-978-0556."));
+                body.appendChild(photo);
+                const btn = el("button", "btn mine", "This could be my pet");
+                btn.type = "button";
+                btn.onclick = () => { btn.hidden = true; body.appendChild(claimForm(m)); };
+                body.appendChild(btn);
+                c.append(top, body);
+                return c;
+            }
+
+            function claimForm(m) {
+                const f = el("form", "claim");
+                const details = el("textarea"); details.rows = 2; details.required = true;
+                details.placeholder = "e.g. red collar, white patch on her chest, microchipped";
+                const name = el("input"); name.placeholder = "your name (optional)";
+                const phone = el("input"); phone.placeholder = "phone or email (optional)";
+                const row = el("div", "row"); row.append(name, phone);
+                const go = el("button", "btn", "Draft an inquiry"); go.type = "submit";
+                f.append(el("label", "", "what would show the shelter it's yours?"), details, row, go);
+                f.onsubmit = (e) => {
+                    e.preventDefault();
+                    let msg = `Animal ID ${m.animal_id} (record ${m.record_id}) could be mine. How to tell it's mine: ${details.value.trim()}.`;
+                    if (name.value.trim()) msg += ` My name is ${name.value.trim()}.`;
+                    if (phone.value.trim()) msg += ` Contact me at ${phone.value.trim()}.`;
+                    send(msg);
+                };
+                return f;
+            }
+
+            function renderApproval(a) {
+                $("approval").hidden = !a;
+                if (!a) return;
+                $("draft").value = a.draft;
+                $("approval").scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+            function renderReady(inq) {
+                $("ready").hidden = !inq;
+                if (!inq) return;
+                $("final").textContent = inq.text;
+                $("ready").scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+            function renderSearch(s) {
+                if (!s || !s.method_used) return;
+                const ul = $("search-facts");
+                const li = (t) => el("li", "", t);
+                const windows = { default: "2 days before to 14 days after", expanded: "2 days before to 30 days after", wide: "7 days before to 60 days after" };
+                ul.replaceChildren(li("Searched " + s.pool + " intake records"), li("Window: " + (windows[s.window] || s.window) + " the day it went missing"),
+                    li("Method: " + s.method_used + (s.method_used !== s.method_asked ? " (asked for " + s.method_asked + ")" : "")), li("Took " + s.ms + " ms"));
+                if (s.fallback) ul.appendChild(li("Note: " + s.fallback));
+            }
+            function offerWider(windowName) {
+                if (windowName === "wide") return;
+                const chips = el("div", "chips");
+                const b = el("button", "", windowName === "default" ? "Search up to 30 days after" : "Search up to 60 days after");
+                b.type = "button";
+                b.onclick = () => { chips.remove(); send(windowName === "default" ? "Please widen the search to 30 days after." : "Please widen the search as far as you can."); };
+                chips.appendChild(b);
+                $("thread").appendChild(chips);
+            }
+
+            $("ask").addEventListener("submit", (e) => { e.preventDefault(); send($("message").value); });
+            $("message").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send($("message").value); } });
+            for (const b of $("examples").querySelectorAll("button")) b.addEventListener("click", () => send(b.textContent));
+            $("approve").onclick = () => { $("approval").hidden = true; post("/find/approve", { session_id: sessionId, approve: true, inquiry: $("draft").value }, "getting your inquiry ready..."); };
+            $("cancel").onclick = () => { $("approval").hidden = true; post("/find/approve", { session_id: sessionId, approve: false }, "cancelling..."); };
+            $("copy").onclick = async () => { await navigator.clipboard.writeText($("final").textContent); $("copy").textContent = "Copied!"; setTimeout(() => ($("copy").textContent = "Copy"), 1500); };
+            $("download").onclick = () => {
+                const a = el("a"); a.href = URL.createObjectURL(new Blob([$("final").textContent], { type: "text/plain" }));
+                a.download = "pawprint-claim-inquiry.txt"; a.click(); URL.revokeObjectURL(a.href);
+            };
+            $("new-search").onclick = () => {
+                fetch("/find/clear?session_id=" + encodeURIComponent(sessionId), { method: "POST" }).catch(() => {});
+                sessionId = newId();
+                $("thread").replaceChildren(); $("results").hidden = true; $("approval").hidden = true; $("ready").hidden = true;
+                $("new-search").hidden = true; $("message").focus();
+            };
+            fetch("/find/info").then((r) => r.json()).then((d) => { $("records-note").textContent = "latest intake record: " + d.latest_intake_record; }).catch(() => {});
+        </script>
+    </body>
+</html>

@@ -412,6 +412,10 @@
                 .clouds { animation: drift 9s ease-in-out infinite alternate; }
                 @keyframes drift { to { transform: translateX(-14px); } }
             }
+            /* Final project: tabs between the lost-pet finder and this research page */
+            .tabs { display: flex; gap: 0.6rem; margin-bottom: 0.9rem; }
+            .tab { display: inline-flex; align-items: center; gap: 0.45rem; text-decoration: none; font-family: var(--display); font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; padding: 0.45rem 1rem; border: var(--line); border-radius: 14px; background: #fff; box-shadow: 0 3px 0 var(--ink); }
+            .tab.on { background: var(--butter); }
         </style>
     </head>
     <body>
@@ -495,6 +499,10 @@
 
         </svg>
         <div class="page">
+            <nav class="tabs" aria-label="Pawprint">
+                <a class="tab" href="/"><svg class="ico"><use href="#ico-paw" /></svg>Find a lost pet</a>
+                <a class="tab on" href="/explore" aria-current="page"><svg class="ico"><use href="#ico-folder" /></svg>Explore shelter data</a>
+            </nav>
             <header class="poster">
                 <svg class="clouds" viewBox="0 0 260 150" aria-hidden="true" filter="url(#wobble)"><g stroke="#262421" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
   <circle cx="190" cy="92" r="26" fill="#f8d96b"/>
