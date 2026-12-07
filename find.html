@@ -839,7 +839,7 @@
                 renderApproval(data.approval);
                 renderReady(data.inquiry);
                 renderSearch(data.search || {});
-                if (data.search && data.search.window && (!data.matches || !data.matches.length)) offerWider(data.search.window);
+                if (data.search && data.search.window && data.search.can_widen !== false && (!data.matches || !data.matches.length)) offerWider(data.search.window);
             }
 
             function renderMatches(matches, search) {

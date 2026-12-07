@@ -213,6 +213,9 @@ def search_shelter(
         "shelter_contact": {k: SHELTER[k] for k in ("name", "reclaim_phone", "reclaim_email", "address", "hold")},
     }
     earliest = finder.corpus().intake_date.min().to_pydatetime()
+    # Even the widest window can't reach the records: don't offer the owner a wider search
+    ctx.context.last_search["can_widen"] = (when + timedelta(days=finder.WINDOWS["wide"][1]) >= earliest
+                                            and when - timedelta(days=finder.WINDOWS["wide"][0]) <= latest)
     if when < earliest:
         out["note"] = (f"The shelter records we have start on {earliest:%b %-d, %Y}, after this pet went missing, "
                        "so there's nothing to search. Tell the owner to call the shelter.")
