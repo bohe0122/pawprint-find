@@ -85,6 +85,15 @@ def status_text(r) -> str:
     return f"Recorded as {words.get(outcome, outcome.lower())}{date}. Call the shelter to ask about it."
 
 
+def display_name(descriptor: str) -> str:
+    # "Maltese, White and White" reads oddly, so drop a repeated color (display only, search text unchanged)
+    head, _, colors = descriptor.rpartition(", ")
+    if not head:
+        return descriptor
+    parts = list(dict.fromkeys(colors.split(" and ")))
+    return f"{head}, {' and '.join(parts)}"
+
+
 def age_text(age) -> str:
     if not isinstance(age, float) or age != age:
         return "age unknown"
@@ -100,7 +109,7 @@ def card(r, label: dict | None) -> dict:
         "record_id": r["record_id"],
         "animal_id": r["animal_id"],
         "match": (label or {}).get("match", "possible"),
-        "shelter_description": r["descriptor"],
+        "shelter_description": display_name(r["descriptor"]),
         "sex": r["sex"] if isinstance(r["sex"], str) else "Unknown",
         "age": age_text(age),
         "found_zip": r["found_zip"] if isinstance(r["found_zip"], str) else None,

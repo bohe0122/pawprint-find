@@ -186,6 +186,21 @@
             .new-chat { margin-top: 0.5rem; font-size: 1.05rem; background: #fff; border: 2px dashed var(--ink); border-radius: 12px; padding: 0.15rem 0.7rem; }
             .new-chat[hidden] { display: none; }
 
+            /* Reply bar stays at the bottom of the screen, so you never scroll back up to answer */
+            .reply {
+                position: sticky;
+                bottom: 1rem;
+                z-index: 5;
+                margin-top: 1.5rem;
+                padding: 0.7rem 0.8rem;
+                display: flex;
+                gap: 0.6rem;
+                align-items: center;
+                box-shadow: 4px 5px 0 var(--ink);
+            }
+            .reply[hidden] { display: none; }
+            .reply textarea { flex: 1; min-width: 0; font: inherit; font-size: 1.1rem; padding: 0.6rem 0.9rem; border: var(--line); border-radius: 14px; resize: none; }
+            .reply .new-chat { margin-top: 0; white-space: nowrap; }
             .thread { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.25rem; }
             .bubble {
                 max-width: 75ch;
@@ -702,6 +717,11 @@
                             <button type="button" class="btn plain" id="download">Download .txt</button>
                         </div>
                     </section>
+                    <form class="card reply" id="reply" hidden>
+                        <textarea id="reply-msg" rows="1" autocomplete="off" placeholder="Reply to Pet Finder, e.g. &quot;it was yesterday near 78744&quot;"></textarea>
+                        <button id="reply-send" class="btn" type="submit">Send</button>
+                        <button type="button" id="reply-new" class="hand new-chat">new search</button>
+                    </form>
                 </main>
 
                 <aside>
@@ -781,6 +801,7 @@
             async function post(url, body, waitText) {
                 busy = true;
                 $("send").disabled = true;
+                $("reply-send").disabled = true;
                 const w = working(waitText);
                 try {
                     const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
@@ -793,6 +814,7 @@
                 } finally {
                     busy = false;
                     $("send").disabled = false;
+                    $("reply-send").disabled = false;
                 }
             }
 
@@ -800,13 +822,19 @@
                 if (busy || !message.trim()) return;
                 bubble("you", message.trim());
                 $("message").value = "";
+                $("reply-msg").value = "";
                 $("new-search").hidden = false;
+                $("reply").hidden = false;
                 post("/find/chat", { message: message.trim(), session_id: sessionId }, "checking the shelter's records...");
             }
 
             function render(data) {
                 if (data.session_id) sessionId = data.session_id;
-                if (data.response) bubble("finder", data.response);
+                if (data.response) {
+                    const b = bubble("finder", data.response);
+                    if (!(data.matches || []).length) b.scrollIntoView({ behavior: "smooth", block: "center" });
+                    $("reply-msg").focus({ preventScroll: true });
+                }
                 renderMatches(data.matches || [], data.search || {});
                 renderApproval(data.approval);
                 renderReady(data.inquiry);
@@ -907,6 +935,9 @@
 
             $("ask").addEventListener("submit", (e) => { e.preventDefault(); send($("message").value); });
             $("message").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send($("message").value); } });
+            $("reply").addEventListener("submit", (e) => { e.preventDefault(); send($("reply-msg").value); });
+            $("reply-msg").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send($("reply-msg").value); } });
+            $("reply-new").onclick = () => { $("new-search").click(); window.scrollTo({ top: 0, behavior: "smooth" }); };
             for (const b of $("examples").querySelectorAll("button")) b.addEventListener("click", () => send(b.textContent));
             $("approve").onclick = () => { $("approval").hidden = true; post("/find/approve", { session_id: sessionId, approve: true, inquiry: $("draft").value }, "getting your inquiry ready..."); };
             $("cancel").onclick = () => { $("approval").hidden = true; post("/find/approve", { session_id: sessionId, approve: false }, "cancelling..."); };
@@ -919,7 +950,7 @@
                 fetch("/find/clear?session_id=" + encodeURIComponent(sessionId), { method: "POST" }).catch(() => {});
                 sessionId = newId();
                 $("thread").replaceChildren(); $("results").hidden = true; $("approval").hidden = true; $("ready").hidden = true;
-                $("new-search").hidden = true; $("message").focus();
+                $("new-search").hidden = true; $("reply").hidden = true; $("message").focus();
             };
             fetch("/find/info").then((r) => r.json()).then((d) => { $("records-note").textContent = "latest intake record: " + d.latest_intake_record; }).catch(() => {});
         </script>
