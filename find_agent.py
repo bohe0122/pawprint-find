@@ -85,6 +85,15 @@ def status_text(r) -> str:
     return f"Recorded as {words.get(outcome, outcome.lower())}{date}. Call the shelter to ask about it."
 
 
+def age_text(age) -> str:
+    if not isinstance(age, float) or age != age:
+        return "age unknown"
+    if age >= 1.5:
+        return f"about {age:.0f} years"
+    months = max(1, round(age * 12))
+    return f"about {months} month" + ("" if months == 1 else "s")
+
+
 def card(r, label: dict | None) -> dict:
     age = r["age_years"]
     return {
@@ -93,8 +102,7 @@ def card(r, label: dict | None) -> dict:
         "match": (label or {}).get("match", "possible"),
         "shelter_description": r["descriptor"],
         "sex": r["sex"] if isinstance(r["sex"], str) else "Unknown",
-        "age": f"about {age:.0f} years" if isinstance(age, float) and age >= 1.5
-               else f"about {age * 12:.0f} months" if isinstance(age, float) and age == age else "unknown",
+        "age": age_text(age),
         "found_zip": r["found_zip"] if isinstance(r["found_zip"], str) else None,
         "intake_date": f"{r['intake_date']:%b %-d, %Y}",
         "why": (label or {}).get("why", ""),

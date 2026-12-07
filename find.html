@@ -831,7 +831,7 @@
                 const body = el("div", "match-body");
                 const facts = el("ul", "facts");
                 const fact = (ico, text) => { const li = el("li"); li.append(icon(ico, "ico"), el("span", "", text)); return li; };
-                facts.append(fact("ico-paw", m.sex + " · " + m.age), fact("ico-clock", "Taken in " + m.intake_date),
+                facts.append(fact("ico-paw", (m.sex === "Unknown" ? "Sex unknown" : m.sex) + " · " + m.age), fact("ico-clock", "Taken in on " + m.intake_date),
                     fact("ico-pin", m.found_zip ? "Found near ZIP " + m.found_zip : "Where found: not recorded"));
                 body.appendChild(facts);
                 if (m.why) { const p = el("p", "why"); p.append(el("b", "", "Why it fits: "), document.createTextNode(m.why)); body.appendChild(p); }
