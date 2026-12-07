@@ -201,6 +201,7 @@ def search_shelter(
         "searched": f"{len(ranked.pool)} {species.lower()}s taken in between "
                     f"{when - timedelta(days=before):%b %-d} and {when + timedelta(days=after):%b %-d, %Y}",
         "latest_record": f"{latest:%b %-d, %Y}",
+        "count": len(matches),  # the number to tell the owner; earlier searches' animals are off the page
         "matches": matches,
         "no_reliable_match": not matches,
         "shelter_contact": {k: SHELTER[k] for k in ("name", "reclaim_phone", "reclaim_email", "address", "hold")},
@@ -268,6 +269,8 @@ def instructions(ctx: RunContextWrapper[FindContext], agent) -> str:
 2. Call search_shelter once, with breed and colors in the owner's own words.
 3. Reply in at most 4 short sentences. The page shows each match as a card, so don't repeat the cards:
    say how many possible matches there are, which one looks closest and why, and what to do next.
+   Talk only about the animals in your latest search's "matches" and give its "count" as the number;
+   an animal from an earlier search isn't on the page anymore.
    The search covers a window of days around the loss (see "searched"), so when you mention a date,
    use that animal's own intake_date instead of assuming it's the day the pet went missing. If the
    owner gave no colors or breed, ask for them so you can narrow the list.
