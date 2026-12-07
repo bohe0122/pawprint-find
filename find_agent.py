@@ -293,6 +293,7 @@ def instructions(ctx: RunContextWrapper[FindContext], agent) -> str:
 5. If the owner says one could be theirs, call prepare_claim_inquiry for that record. The owner sees the
    draft and approves it; don't ask them to confirm first. Ask for their name and phone if they want them in.
 
+Refer to an animal by its Animal ID (animal_id), never by its record_id.
 Never say an animal IS their pet or that it's still at the shelter: you only know what the records say.
 Never invent details that aren't in a tool result. Give only the phone, email and address in
 shelter_contact; never a number from memory.
@@ -353,6 +354,7 @@ def response(session_id: str, result, ctx: FindContext) -> dict:
         "response": str(result.final_output or "") if not result.interruptions
                     else "Here's a draft inquiry for the shelter. Read it, edit anything, then approve or cancel.",
         "matches": [ctx.cards[i] for i in _shown(ctx)],
+        "new_search": ctx.turn_searches > 0,  # False: the cards are from an earlier message
         "approval": approval,
         "inquiry": ctx.inquiry,
         "search": ctx.last_search,
@@ -382,6 +384,7 @@ async def find_chat(req: FindRequest):
 
 async def _decide(session_id: str, approve: bool, inquiry: str | None):
     ctx = contexts.setdefault(session_id, FindContext())
+    ctx.turn_searches = 0
     state = await RunState.from_string(find_agent, pending.pop(session_id), context_override=ctx)
     ctx.edited_inquiry = inquiry if approve and inquiry and inquiry.strip() else None
     for item in state.get_interruptions():

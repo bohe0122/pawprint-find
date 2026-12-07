@@ -832,21 +832,23 @@
                 if (data.session_id) sessionId = data.session_id;
                 if (data.response) {
                     const b = bubble("finder", data.response);
-                    if (!(data.matches || []).length) b.scrollIntoView({ behavior: "smooth", block: "center" });
+                    if (!(data.matches || []).length || data.new_search === false) b.scrollIntoView({ behavior: "smooth", block: "center" });
                     $("reply-msg").focus({ preventScroll: true });
                 }
-                renderMatches(data.matches || [], data.search || {});
+                renderMatches(data.matches || [], data.new_search !== false);
                 renderApproval(data.approval);
                 renderReady(data.inquiry);
                 renderSearch(data.search || {});
                 if (data.search && data.search.window && data.search.can_widen !== false && (!data.matches || !data.matches.length)) offerWider(data.search.window);
             }
 
-            function renderMatches(matches, search) {
+            function renderMatches(matches, fresh) {
                 const box = $("matches");
                 if (!matches.length) { $("results").hidden = true; return; }
                 $("results").hidden = false;
-                $("results-note").textContent = matches.length === 1 ? "1 animal to look at" : matches.length + " animals to look at, closest first";
+                $("results-note").textContent = (matches.length === 1 ? "1 animal to look at" : matches.length + " animals to look at, closest first")
+                    + (fresh ? "" : " (from your earlier search)");
+                if (!fresh) return;  // same cards as before: leave them, and keep the new reply in view
                 box.replaceChildren(...matches.map(matchCard));
                 $("results").scrollIntoView({ behavior: "smooth", block: "start" });
             }
