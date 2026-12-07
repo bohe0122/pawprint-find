@@ -23,12 +23,15 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from typing import Literal
 
-from agents import Agent, ModelSettings, RunContextWrapper, Runner, RunState, SQLiteSession, function_tool
+from agents import (Agent, ModelSettings, RunContextWrapper, Runner, RunState, SQLiteSession, function_tool,
+                    set_tracing_disabled)
 from agents.extensions.models.litellm_model import LitellmModel
 from fastapi import APIRouter
 from pydantic import BaseModel
 
 import finder
+
+set_tracing_disabled(True)  # the SDK's default tracing uploads to OpenAI; we use Gemini (as in app.py)
 
 # Same model setup as the research agents in app.py (Gemini on Vertex AI, or an AI Studio key in .env)
 MODEL_NAME = os.environ.get("FIND_MODEL", os.environ.get("MODEL", "vertex_ai/gemini-3.5-flash"))
@@ -134,8 +137,9 @@ def search_shelter(
 
     Args:
         species: Dog or Cat. The shelter's records for other animals aren't searched.
-        lost_date: The day the pet went missing, YYYY-MM-DD. Work it out from what the owner said
-            ("yesterday", "last Friday") using today's date in your instructions.
+        lost_date: The day the pet went missing, YYYY-MM-DD. Work it out from what the owner said using
+            today's date in your instructions. "On Tuesday" and "last Tuesday" both mean the most recent
+            Tuesday before today (within the past 7 days), not the one a week earlier.
         breed: The breed in the owner's own words, e.g. 'black lab mix', 'pittie', 'fluffy cat'. Don't translate it.
         colors: Colors and markings in the owner's words, e.g. 'black with a white chest'.
         sex: Male, Female, or unknown if the owner didn't say.
@@ -182,6 +186,7 @@ def search_shelter(
         "latest_record": f"{latest:%b %-d, %Y}",
         "matches": matches,
         "no_reliable_match": not matches,
+        "shelter_contact": {k: SHELTER[k] for k in ("name", "reclaim_phone", "reclaim_email", "address", "hold")},
     }
     if when > latest:
         out["note"] = (f"The shelter records we have end on {latest:%b %-d, %Y}, before this pet went missing. "
@@ -236,9 +241,9 @@ def prepare_claim_inquiry(
 
 
 def instructions(ctx: RunContextWrapper[FindContext], agent) -> str:
-    """Dynamic instructions: today's date (for 'yesterday') and how far the records go."""
+    """Dynamic instructions: today's date (for 'yesterday') and how far the records go. The dated line goes
+    last, so everything before it is the same on every call and stays cacheable (KV-cache lecture)."""
     return f"""You help someone whose pet is missing check Austin Animal Center's intake records.
-Today is {(ctx.context.today or datetime.now()):%A, %B %-d, %Y}. The records we have run through {finder.latest_intake_date():%B %-d, %Y}.
 
 1. Read what the owner wrote. You need the species (dog or cat) and roughly when the pet went missing.
    If either is missing, ask for it in one short question and nothing else. Everything else is optional:
@@ -253,7 +258,10 @@ Today is {(ctx.context.today or datetime.now()):%A, %B %-d, %Y}. The records we 
    draft and approves it; don't ask them to confirm first. Ask for their name and phone if they want them in.
 
 Never say an animal IS their pet or that it's still at the shelter: you only know what the records say.
-Never invent details that aren't in a tool result."""
+Never invent details that aren't in a tool result. Give only the phone, email and address in
+shelter_contact; never a number from memory.
+
+Today is {(ctx.context.today or datetime.now()):%A, %B %-d, %Y}. The records we have run through {finder.latest_intake_date():%B %-d, %Y}."""
 
 
 find_agent = Agent[FindContext](
@@ -267,7 +275,17 @@ find_agent = Agent[FindContext](
 
 # Web endpoints. One instance (as in Project 2), so per-session state can live in memory.
 
-router = APIRouter(prefix="/find")
+def warm() -> None:
+    """Load the intake records and the descriptor index before the first owner arrives, so the first
+    search after a Cloud Run cold start doesn't also pay for reading them."""
+    try:
+        finder.corpus()
+        finder.load_store()
+    except Exception as e:  # never block startup: the first search will load them (or fall back) instead
+        print(f"Find warm-up skipped: {type(e).__name__}: {e}")
+
+
+router = APIRouter(prefix="/find", on_startup=[warm])
 contexts: dict[str, FindContext] = {}  # session_id -> the search state the page shows
 pending: dict[str, str] = {}  # session_id -> a run paused for approval (RunState as a string)
 

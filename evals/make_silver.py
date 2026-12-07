@@ -34,6 +34,9 @@ sys.path.insert(0, str(HERE.parent))
 import finder  # noqa: E402
 
 SPLIT_DATE = "2026-02-01"
+# Days between the loss and the intake. 0-3 is the default; --max-delay 10 writes a stress variant
+# (silver_<split>_slow.jsonl) to check the timing score isn't just rewarding its own assumption.
+MAX_DELAY = 3
 N_TUNE, N_TEST = 200, 400
 SEED = 4570
 
@@ -154,7 +157,9 @@ def make_case(row, rng) -> dict:
         if abs(age - row["age_years"]) > 0.75:
             distortions.append("age off")
 
-    lost_date = row["intake_date"] - timedelta(days=rng.randint(0, 3), hours=rng.randint(0, 12))
+    lost_date = row["intake_date"] - timedelta(days=rng.randint(0, MAX_DELAY), hours=rng.randint(0, 12))
+    if (row["intake_date"] - lost_date).days > 5:
+        distortions.append("slow to reach the shelter")
     z = row["found_zip"]
     roll = rng.random()
     if not z or roll < 0.15:
@@ -193,6 +198,13 @@ def make_case(row, rng) -> dict:
 
 
 def main():
+    global MAX_DELAY
+    import argparse
+
+    p = argparse.ArgumentParser()
+    p.add_argument("--max-delay", type=int, default=3)
+    MAX_DELAY = p.parse_args().max_delay
+    suffix = "" if MAX_DELAY == 3 else "_slow"
     db = duckdb.connect(str(finder.DB_PATH), read_only=True)
     sources = ", ".join(f"'{s}'" for s in finder.LOST_PET_SOURCES)
     rows = db.execute(f"""
@@ -214,7 +226,7 @@ def main():
         sample = picked_tune if name == "tune" else rng.sample(part, min(n, len(part)))
         picked = sorted(sample, key=lambda r: r["intake_date"])
         cases = [make_case(r, rng) for r in picked]
-        path = HERE / f"silver_{name}.jsonl"
+        path = HERE / f"silver_{name}{suffix}.jsonl"
         path.write_text("".join(json.dumps(c) + "\n" for c in cases))
         by = {d: sum(c["difficulty"] == d for c in cases) for d in ("easy", "medium", "hard")}
         dogs = sum(c["query"]["species"] == "Dog" for c in cases)

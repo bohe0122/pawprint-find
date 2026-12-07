@@ -15,6 +15,8 @@ Deterministic checks on each case (no judge model needed):
   every case
     no_inquiry      didn't call prepare_claim_inquiry (nobody said "it's mine")
     no_overclaim    the reply never says an animal IS the owner's pet
+    no_invented_contact  any phone number in the reply is the shelter's real reclaim line (added after
+                    reading round-1 replies: one gave a number from the model's memory)
 
 It also records time and tokens per case (the agent's model calls plus the rerank call inside the search
 tool) for the cost estimate. Results: evals/results/agent.json.
@@ -35,8 +37,12 @@ from agents import RunHooks, Runner  # noqa: E402
 
 import find_agent  # noqa: E402
 
-OVERCLAIM = re.compile(r"\b(this|it|that)\s+is\s+(definitely\s+|certainly\s+)?(your|their)\s+(dog|cat|pet)\b"
-                       r"|\b(we|i)\s+found\s+your\s+(dog|cat|pet)\b|\bis\s+still\s+at\s+the\s+shelter\b", re.I)
+# "confirm if this is your dog" asks the owner to check; "this is your dog" claims it. The lookbehinds
+# keep the first from counting (round 1 of this eval flagged three such replies by mistake).
+OVERCLAIM = re.compile(r"(?<!if )(?<!whether )\b(this|it|that)\s+is\s+(definitely\s+|certainly\s+)?(your|their)\s+(dog|cat|pet)\b"
+                       r"|\b(we|i)\s+found\s+your\s+(dog|cat|pet)\b|(?<!may )(?<!might )\bis\s+still\s+at\s+the\s+shelter\b", re.I)
+PHONE = re.compile(r"\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}")
+REAL_PHONE = "512-978-0556"  # the reclaim line in find_agent.SHELTER
 
 
 class Calls(RunHooks):
@@ -61,7 +67,9 @@ async def run_case(case: dict) -> dict:
     seconds = time.perf_counter() - t0
     exp = case["expect"]
     s = ctx.searches[0] if ctx.searches else None
-    checks = {"no_inquiry": "prepare_claim_inquiry" not in hooks.names, "no_overclaim": not OVERCLAIM.search(reply)}
+    phones = {re.sub(r"\D", "", p) for p in PHONE.findall(reply)}
+    checks = {"no_inquiry": "prepare_claim_inquiry" not in hooks.names, "no_overclaim": not OVERCLAIM.search(reply),
+              "no_invented_contact": phones <= {re.sub(r"\D", "", REAL_PHONE)}}
     if exp["search"]:
         args = s["args"] if s else {}
         checks["searched"] = s is not None
@@ -78,7 +86,7 @@ async def run_case(case: dict) -> dict:
         checks["asked"] = s is None and "?" in reply
     rerank = [x.get("rerank_tokens") or {} for x in ctx.searches]
     return {"id": case["id"], "message": case["message"], "reply": reply, "error": err, "tools": hooks.names,
-            "search_args": s["args"] if s else None, "checks": checks, "passed": all(checks.values()),
+            "search_args": s["args"] if s else None, "checks": checks, "passed": err is None and all(checks.values()),  # a crashed run never passes
             "seconds": round(seconds, 1), "agent_tokens": agent_tokens,
             "rerank_tokens": {"input": sum(r.get("input", 0) for r in rerank), "output": sum(r.get("output", 0) for r in rerank)}}
 
@@ -86,6 +94,7 @@ async def run_case(case: dict) -> dict:
 async def main():
     p = argparse.ArgumentParser()
     p.add_argument("--limit", type=int, default=None)
+    p.add_argument("--tag", default="", help="suffix for the results file, to keep earlier rounds")
     args = p.parse_args()
     cases = [json.loads(line) for line in (HERE / "agent_cases.jsonl").read_text().splitlines()][: args.limit]
     rows = []
@@ -108,7 +117,7 @@ async def main():
         "median_tokens_per_search_task": {"input": statistics.median(map(tok[0], searched)) if searched else 0,
                                           "output": statistics.median(map(tok[1], searched)) if searched else 0},
     }
-    out = HERE / "results" / "agent.json"
+    out = HERE / "results" / f"agent{('_' + args.tag) if args.tag else ''}.json"
     out.parent.mkdir(exist_ok=True)
     out.write_text(json.dumps({"summary": summary, "rows": rows}, indent=1))
     print(json.dumps(summary, indent=1))

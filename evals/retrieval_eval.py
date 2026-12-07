@@ -62,11 +62,12 @@ def summarize(rows: list[dict]) -> dict:
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--split", default="test", choices=["tune", "test"])
+    p.add_argument("--split", default="test", help="tune, test, or a variant such as tune_slow (silver_<split>.jsonl)")
     p.add_argument("--methods", nargs="+", default=list(finder.METHODS))
     p.add_argument("--embedder", default=None, help="vertex (default) or spacy")
     p.add_argument("--runs", type=int, default=1, help="repeat nondeterministic methods k times")
     p.add_argument("--limit", type=int, default=None, help="first N cases only, for a quick check")
+    p.add_argument("--tag", default="", help="suffix for the results file, for ablations (e.g. no_hints)")
     args = p.parse_args()
 
     cases = load(args.split)[: args.limit]
@@ -110,8 +111,14 @@ def main():
         summary[method] = s
 
     name = embedder.name if embedder else "none"
-    out = HERE / "results" / f"{args.split}_{name}.json"
+    out = HERE / "results" / f"{args.split}_{name}{('_' + args.tag) if args.tag else ''}.json"
     out.parent.mkdir(exist_ok=True)
+    # Merge with earlier runs of the same split and embedder: running one method doesn't erase the others
+    if out.exists() and args.limit is None:
+        old = json.loads(out.read_text())
+        if old.get("cases") == len(cases):
+            summary = {**old.get("summary", {}), **summary}
+            per_case = {**old.get("per_case", {}), **per_case}
     out.write_text(json.dumps({"split": args.split, "embedder": name, "cases": len(cases),
                                "summary": summary, "per_case": per_case}, indent=1, default=str))
 
@@ -119,7 +126,7 @@ def main():
           f"{statistics.median(r['pool'] for r in next(iter(per_case.values())))} candidates\n")
     print("| Method | Top-1 | Recall@5 | MRR | R@5 easy / medium / hard | Median ms |")
     print("|---|---|---|---|---|---|")
-    for m, s in summary.items():
+    for m, s in sorted(summary.items(), key=lambda kv: finder.METHODS.index(kv[0]) if kv[0] in finder.METHODS else 99):
         diff = " / ".join(f"{s.get(f'recall@5_{d}', 0):.2f}" for d in ("easy", "medium", "hard"))
         print(f"| {m} | {s['top1']:.3f} | {s['recall@5']:.3f} | {s['mrr']:.3f} | {diff} | {s['ms']:.0f} |"
               + (f"  ({s['fallbacks']} runs fell back)" if s["fallbacks"] else ""))

@@ -270,9 +270,11 @@ class VectorStore:
         return self.embedder.embed([text])[0]
 
 
+@lru_cache(maxsize=2)
 def load_store(embedder_name: str | None = None) -> tuple[VectorStore | None, str | None]:
     """The VectorStore, or (None, why) when it can't load (wrong model in the index, no credentials).
-    Callers then rank with BM25 + attributes instead of failing: rank() treats store=None as a fallback."""
+    Callers then rank with BM25 + attributes instead of failing: rank() treats store=None as a fallback.
+    Cached: the index (2,300 x 768 floats) loads once per process, and query vectors stay cached in it."""
     try:
         store = VectorStore(make_embedder(embedder_name))
         return store, store.warning
@@ -424,35 +426,87 @@ def rank(q: LostPet, method: str = "hybrid", store: VectorStore | None = None,
                 w.append(fusion.bm25)
     pool["fused"] = rrf(*lists, weights=w)
     pool = pool.sort_values("fused", ascending=False, kind="stable").reset_index(drop=True)
-    reasons = {}
+    reasons, tokens = {}, {}
     if method == "hybrid+rerank" and used == method and len(pool):
         head = pool.head(rerank_top)
         try:
             order, reasons, tokens = llm_rerank(q, head)
+            reasons = guard_labels(q, head, reasons)
             top = head.set_index("record_id").loc[order].reset_index()
             pool = pd.concat([top, pool.iloc[rerank_top:]], ignore_index=True)
         except Exception as e:  # timeout, quota, a bad reply: hybrid's order still stands
             used, fallback = "hybrid", f"rerank failed ({type(e).__name__}); showing hybrid order"
-    return Ranked(method, used, pool, (time.perf_counter() - t0) * 1000, reasons, fallback,
-                  locals().get("tokens") or {})
+    return Ranked(method, used, pool, (time.perf_counter() - t0) * 1000, reasons, fallback, tokens)
+
+
+# Guarding "strong": the label an owner acts on gets a check in code, not only the model's word.
+# Hill-climbing round 1 (tune split, labels eval): with the model alone, 25% of searches for a pet that wasn't
+# in the pool still showed a "strong" look-alike. A candidate keeps "strong" only if no hard fact disagrees.
+
+STRONG_MAX_KM = 15  # found farther than this from where the pet was lost
+STRONG_MAX_DAYS = 10  # taken in this long after the loss
+STRONG_MAX_AGE_GAP = 0.5  # |age difference| as a fraction of the owner's estimate (and at least 1.5 years)
+
+
+def strong_conflicts(q: LostPet, r: dict) -> list[str]:
+    """Hard facts that rule out 'strong' for one candidate. Missing data never counts against it."""
+    out = []
+    sex = r.get("sex")
+    if q.sex and isinstance(sex, str) and sex in ("Male", "Female") and sex != q.sex:
+        out.append(f"recorded as {sex.lower()}")
+    age = r.get("age_years")
+    if q.age_years is not None and age is not None and age == age:
+        if abs(age - q.age_years) > max(1.5, STRONG_MAX_AGE_GAP * q.age_years):
+            out.append(f"recorded age {age:.0f} vs. about {q.age_years:g}")
+    km = km_between(q.lost_zip, r.get("found_zip"))
+    if km is not None and km > STRONG_MAX_KM:
+        out.append(f"found {km:.0f} km from where it was lost")
+    days = (r["intake_date"] - q.lost_date).total_seconds() / 86400
+    if days > STRONG_MAX_DAYS:
+        out.append(f"taken in {days:.0f} days after it went missing")
+    return out
+
+
+def guard_labels(q: LostPet, pool: pd.DataFrame, labels: dict) -> dict:
+    """Downgrade 'strong' to 'possible' when a hard fact disagrees, and say why in 'differences'."""
+    rows = pool.set_index("record_id")
+    for rid, label in labels.items():
+        if label.get("match") != "strong" or rid not in rows.index:
+            continue
+        conflicts = strong_conflicts(q, rows.loc[rid].to_dict())
+        if conflicts:
+            label["match"] = "possible"
+            note = "; ".join(conflicts)
+            label["differences"] = f"{label.get('differences', '')} ({note})".strip() if label.get("differences") else note.capitalize()
+    return labels
 
 
 # Reranking: an LLM reads the owner's description and the top candidates
 
 RERANK_MODEL = os.environ.get("RERANK_MODEL", "vertex_ai/gemini-3.5-flash-lite")
 
+# The examples in RERANK_HINTS are common knowledge about shelter records, but they overlap with how
+# evals/make_silver.py words its simulated owners, which could flatter the eval. RERANK_HINTS=0 drops them,
+# to measure how much the score depends on them.
+HINTS = os.environ.get("RERANK_HINTS", "1") != "0"
+RERANK_HINTS = ("Shelter staff record breed and color by eye, often differently from how an owner would say it "
+                '("Labrador Retriever, Black" for "black lab"; "Blue" for a gray dog; "Brown Tabby" for a striped cat).'
+                if HINTS else "Shelter staff record breed and color by eye, often differently from how an owner would say it.")
+
 RERANK_PROMPT = """An owner lost a pet. Below is the owner's description and a numbered list of animals the
-shelter took in. Shelter staff record breed and color by eye, often differently from how an owner would say it
-("Labrador Retriever, Black" for "black lab"; "Blue" for a gray dog; "Brown Tabby" for a striped cat).
+shelter took in. {hints}
 Owners misjudge ages and staff sometimes record sex as Unknown.
 
 Order ALL candidates from most to least likely to be the owner's pet. Judge by appearance first (breed and
 color as the owner would see them), then sex, age, place and timing.
 
 Then judge each of your top 5 on its own, not relative to the others: being the best of a weak list doesn't
-make a candidate a match.
-- "strong": breed and color both fit the owner's description, and nothing else contradicts it
-- "possible": the look partly fits, or one detail disagrees (sex, a big age gap, a second color)
+make a candidate a match. Most owners' pets are NOT in this list: many lost pets never reach this shelter, and
+look-alikes are common (Austin's shelter takes in many black pit bull mixes and brown tabby cats every week).
+- "strong": breed and color both fit, sex and age don't disagree, and it stands out: no other candidate here
+  fits about as well. If two or more fit equally well, none of them is strong.
+- "possible": the look partly fits, one detail disagrees (sex, a big age gap, a second color), or it fits
+  but so does another candidate
 - "unlikely": the look doesn't fit (a different kind of dog or cat, or a different main color)
 Never claim a candidate IS the pet: only the owner, at the shelter, can confirm that.
 
@@ -496,7 +550,7 @@ def llm_rerank(q: LostPet, top: pd.DataFrame) -> tuple[list, dict, dict]:
     listing = "\n".join(describe_candidate(i, r) for i, r in enumerate(top.itertuples(), 1))
     resp = litellm.completion(
         model=RERANK_MODEL,
-        messages=[{"role": "user", "content": RERANK_PROMPT.format(owner=describe_owner(q), candidates=listing)}],
+        messages=[{"role": "user", "content": RERANK_PROMPT.format(hints=RERANK_HINTS, owner=describe_owner(q), candidates=listing)}],
         response_format={"type": "json_object"},
         vertex_location="global",
         timeout=60,

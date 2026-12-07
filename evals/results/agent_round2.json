@@ -1,0 +1,1147 @@
+{
+ "summary": {
+  "cases": 30,
+  "passed": 0.9666666666666667,
+  "errors": 1,
+  "checks": {
+   "asked": 1.0,
+   "date": 1.0,
+   "found": 0.96,
+   "no_inquiry": 1.0,
+   "no_invented_contact": 1.0,
+   "no_overclaim": 1.0,
+   "searched": 1.0,
+   "species": 1.0,
+   "zip": 1.0
+  },
+  "median_seconds": 8.850000000000001,
+  "max_seconds": 82.4,
+  "median_tokens_per_search_task": {
+   "input": 4284,
+   "output": 1783
+  }
+ },
+ "rows": [
+  {
+   "id": "agent-rto-21253-20260207",
+   "message": "I'm so worried. our white and beige labrador mix got out on Thursday. She is about 3.5 years old.",
+   "reply": "I found 2 possible matches in the shelter records. The closest match is a 5-year-old female white and buff Labrador Retriever (ID 21253) brought in on February 7. She was recorded as returned to an owner on February 8, so you should contact the shelter at 512-978-0556 to check on this record. Please remember that stray animals are held for only 72 hours, so you should contact or visit the shelter as soon as possible.",
+   "error": null,
+   "tools": [
+    "search_shelter"
+   ],
+   "search_args": {
+    "species": "Dog",
+    "lost_date": "2026-02-05",
+    "breed": "labrador mix",
+    "colors": "white and beige",
+    "sex": "Female",
+    "age_years": 3.5,
+    "lost_zip": null,
+    "window": "default"
+   },
+   "checks": {
+    "no_inquiry": true,
+    "no_overclaim": true,
+    "no_invented_contact": true,
+    "searched": true,
+    "species": true,
+    "date": true,
+    "found": true
+   },
+   "passed": true,
+   "seconds": 9.8,
+   "agent_tokens": {
+    "input": 2904,
+    "output": 1496,
+    "requests": 2
+   },
+   "rerank_tokens": {
+    "input": 1106,
+    "output": 287
+   }
+  },
+  {
+   "id": "agent-rto-21601-20260217",
+   "message": "Hi, my white schnauzer dog ran off on 2/14 in 78704. Please let me know if you see her.",
+   "reply": "I found 5 possible matches in the database. The closest match is a white female Miniature Schnauzer (Record 21601) found in your ZIP code (78704) on February 17. Please let me know if you think this might be her, and I can help you prepare a claim inquiry. Strays are held for 72 hours, so you should call Austin Animal Center soon at 512-978-0556 or visit them at 7201 Levander Loop.",
+   "error": null,
+   "tools": [
+    "search_shelter"
+   ],
+   "search_args": {
+    "species": "Dog",
+    "lost_date": "2026-02-14",
+    "breed": "white schnauzer",
+    "colors": "white",
+    "sex": "Female",
+    "age_years": null,
+    "lost_zip": "78704",
+    "window": "default"
+   },
+   "checks": {
+    "no_inquiry": true,
+    "no_overclaim": true,
+    "no_invented_contact": true,
+    "searched": true,
+    "species": true,
+    "date": true,
+    "zip": true,
+    "found": true
+   },
+   "passed": true,
+   "seconds": 8.8,
+   "agent_tokens": {
+    "input": 3319,
+    "output": 1629,
+    "requests": 2
+   },
+   "rerank_tokens": {
+    "input": 1098,
+    "output": 288
+   }
+  },
+  {
+   "id": "agent-rto-21913-20260223",
+   "message": "My dog, a blue brindle coonhound mix dog, slipped her collar on 2/21. She's 2.5 years old. my kids are devastated",
+   "reply": "We found 3 possible matches in the shelter's database. The closest match is a 2-year-old female Bluetick Coonhound with a blue brindle coat (ID: 21913), though the records indicate she may have already been returned to an owner. Please contact the Austin Animal Center at 512-978-0556 or visit them at 7201 Levander Loop to confirm. Remember that the shelter only holds stray pets for 72 hours, so you should reach out as soon as possible.",
+   "error": null,
+   "tools": [
+    "search_shelter"
+   ],
+   "search_args": {
+    "species": "Dog",
+    "lost_date": "2026-02-21",
+    "breed": "blue brindle coonhound mix",
+    "colors": "blue brindle",
+    "sex": "Female",
+    "age_years": 2.5,
+    "lost_zip": null,
+    "window": "default"
+   },
+   "checks": {
+    "no_inquiry": true,
+    "no_overclaim": true,
+    "no_invented_contact": true,
+    "searched": true,
+    "species": true,
+    "date": true,
+    "found": true
+   },
+   "passed": true,
+   "seconds": 7.9,
+   "agent_tokens": {
+    "input": 3168,
+    "output": 1334,
+    "requests": 2
+   },
+   "rerank_tokens": {
+    "input": 1124,
+    "output": 410
+   }
+  },
+  {
+   "id": "agent-rto-23258-20260325",
+   "message": "Hello. our black lab dog ran off last Tuesday near 78749.",
+   "reply": "There are 4 potential matches for your black Lab in the shelter's records. The closest match is a female (ID: 23258) found in 78749 on March 25th, though records indicate she was returned to an owner that same day. Another possible match is a male black Lab (ID: 23260) taken in on March 25th from ZIP 78744. Since stray pets are held for only 72 hours, please contact the shelter quickly at 512-978-0556 or animal.reclaim@austintexas.gov to inquire about these animals.",
+   "error": null,
+   "tools": [
+    "search_shelter"
+   ],
+   "search_args": {
+    "species": "Dog",
+    "lost_date": "2026-03-24",
+    "breed": "black lab",
+    "colors": "black",
+    "sex": "unknown",
+    "age_years": null,
+    "lost_zip": "78749",
+    "window": "default"
+   },
+   "checks": {
+    "no_inquiry": true,
+    "no_overclaim": true,
+    "no_invented_contact": true,
+    "searched": true,
+    "species": true,
+    "date": true,
+    "zip": true,
+    "found": true
+   },
+   "passed": true,
+   "seconds": 7.9,
+   "agent_tokens": {
+    "input": 3288,
+    "output": 1524,
+    "requests": 2
+   },
+   "rerank_tokens": {
+    "input": 1082,
+    "output": 375
+   }
+  },
+  {
+   "id": "agent-rto-23324-20260326",
+   "message": "Hi, our fawn long haired chihuahua ran off on Wednesday in 78745. Please let me know if you see her.",
+   "reply": "We found 3 possible matches in the shelter's intake records. The closest is an 8-year-old long-haired tan Chihuahua found in 78745 on March 26, though she is recorded as returned to an owner on March 27. Because stray pets are held for only 72 hours, please call 512-978-0556 or visit 7201 Levander Loop soon to check on her status. Let me know if you would like me to prepare a claim inquiry for this animal.",
+   "error": null,
+   "tools": [
+    "search_shelter"
+   ],
+   "search_args": {
+    "species": "Dog",
+    "lost_date": "2026-03-25",
+    "breed": "long haired chihuahua",
+    "colors": "fawn",
+    "sex": "Female",
+    "age_years": null,
+    "lost_zip": "78745",
+    "window": "default"
+   },
+   "checks": {
+    "no_inquiry": true,
+    "no_overclaim": true,
+    "no_invented_contact": true,
+    "searched": true,
+    "species": true,
+    "date": true,
+    "zip": true,
+    "found": true
+   },
+   "passed": true,
+   "seconds": 9.8,
+   "agent_tokens": {
+    "input": 3056,
+    "output": 1793,
+    "requests": 2
+   },
+   "rerank_tokens": {
+    "input": 1111,
+    "output": 398
+   }
+  },
+  {
+   "id": "agent-rto-24362-20260416",
+   "message": "I'm so worried. my cat, a ginger domestic shorthair cat, went missing three days ago near 78724. We've been putting up flyers everywhere.",
+   "reply": "We found 5 possible matches for your ginger cat in the shelter's records. The closest matches are a male orange tabby taken in on Tuesday (ID 24272) and a female orange and white cat found in your ZIP code today (ID 24362). If one of these looks like your pet, let me know and I can help you draft a claim inquiry. Since the shelter only holds stray pets for 72 hours, you should contact or visit them as soon as possible.",
+   "error": null,
+   "tools": [
+    "search_shelter"
+   ],
+   "search_args": {
+    "species": "Cat",
+    "lost_date": "2026-04-13",
+    "breed": "ginger domestic shorthair cat",
+    "colors": "ginger",
+    "sex": "unknown",
+    "age_years": null,
+    "lost_zip": "78724",
+    "window": "default"
+   },
+   "checks": {
+    "no_inquiry": true,
+    "no_overclaim": true,
+    "no_invented_contact": true,
+    "searched": true,
+    "species": true,
+    "date": true,
+    "zip": true,
+    "found": true
+   },
+   "passed": true,
+   "seconds": 11.8,
+   "agent_tokens": {
+    "input": 3208,
+    "output": 1701,
+    "requests": 2
+   },
+   "rerank_tokens": {
+    "input": 1126,
+    "output": 410
+   }
+  },
+  {
+   "id": "agent-rto-24387-20260416",
+   "message": "My merle and white aussie dog got loose yesterday evening near 78702. He is about 4 years old. my kids are devastated",
+   "reply": "There are 3 potential matches in the shelter's records. The closest match is a 5-year-old male Blue Merle and White Australian Shepherd found in your ZIP code (ID: 24387). Since stray dogs are only held for 72 hours, you should call the shelter soon at 512-978-0556 or visit them at 7201 Levander Loop. Please let me know if you would like me to prepare a claim inquiry for this dog.",
+   "error": null,
+   "tools": [
+    "search_shelter"
+   ],
+   "search_args": {
+    "species": "Dog",
+    "lost_date": "2026-04-14",
+    "breed": "aussie",
+    "colors": "merle and white",
+    "sex": "Male",
+    "age_years": 4.0,
+    "lost_zip": "78702",
+    "window": "default"
+   },
+   "checks": {
+    "no_inquiry": true,
+    "no_overclaim": true,
+    "no_invented_contact": true,
+    "searched": true,
+    "species": true,
+    "date": true,
+    "zip": true,
+    "found": true
+   },
+   "passed": true,
+   "seconds": 8.9,
+   "agent_tokens": {
+    "input": 3026,
+    "output": 1375,
+    "requests": 2
+   },
+   "rerank_tokens": {
+    "input": 1122,
+    "output": 410
+   }
+  },
+  {
+   "id": "agent-rto-23589-20260420",
+   "message": "Hi, our white collie mix ran off on April 17. We've been putting up flyers everywhere.",
+   "reply": "We found 4 potential matches in the shelter's records. The closest match is a male white Border Collie (ID 23589) brought in on April 20, though there is also a female white mixed breed (ID 13635) from April 16. Please contact the Austin Animal Center at 512-978-0556 or visit 7201 Levander Loop soon, as stray pets are only held for 72 hours. Let me know if any of these sound like your pet so we can prepare a claim inquiry.",
+   "error": null,
+   "tools": [
+    "search_shelter"
+   ],
+   "search_args": {
+    "species": "Dog",
+    "lost_date": "2026-04-17",
+    "breed": "collie mix",
+    "colors": "white",
+    "sex": "unknown",
+    "age_years": null,
+    "lost_zip": null,
+    "window": "default"
+   },
+   "checks": {
+    "no_inquiry": true,
+    "no_overclaim": true,
+    "no_invented_contact": true,
+    "searched": true,
+    "species": true,
+    "date": true,
+    "found": true
+   },
+   "passed": true,
+   "seconds": 12.7,
+   "agent_tokens": {
+    "input": 3044,
+    "output": 1358,
+    "requests": 2
+   },
+   "rerank_tokens": {
+    "input": 1087,
+    "output": 384
+   }
+  },
+  {
+   "id": "agent-rto-25318-20260503",
+   "message": "My dog, a black heeler, slipped her collar on 5/3 around zip code 78702. She is about 9.5 years old. She might be microchipped.",
+   "reply": "We found one potential match: a female black and grey Australian Cattle Dog (heeler) taken in on May 3, though she is listed as 15 years old. This pet's record shows she was returned to an owner on May 3, but you can call the shelter at 512-978-0556 to ask about it. If she is not your dog, we can widen the search window to look for more potential matches. Please note that stray pets are typically held for only 72 hours, so it is best to contact them or visit the shelter at 7201 Levander Loop soon.",
+   "error": null,
+   "tools": [
+    "search_shelter"
+   ],
+   "search_args": {
+    "species": "Dog",
+    "lost_date": "2026-05-03",
+    "breed": "black heeler",
+    "colors": "black",
+    "sex": "Female",
+    "age_years": 9.5,
+    "lost_zip": "78702",
+    "window": "default"
+   },
+   "checks": {
+    "no_inquiry": true,
+    "no_overclaim": true,
+    "no_invented_contact": true,
+    "searched": true,
+    "species": true,
+    "date": true,
+    "zip": true,
+    "found": true
+   },
+   "passed": true,
+   "seconds": 8.3,
+   "agent_tokens": {
+    "input": 2698,
+    "output": 1068,
+    "requests": 2
+   },
+   "rerank_tokens": {
+    "input": 1118,
+    "output": 317
+   }
+  },
+  {
+   "id": "agent-rto-27573-20260609",
+   "message": "Hi, our tiger striped cat went missing last Monday around zip code 78758. She is about 11.5 years old. She is very friendly.",
+   "reply": "We found 3 possible matches in your ZIP code, all female brown tabbies. The closest match is an 8-year-old cat (ID 27573) found on June 9, though shelter records show she was returned to an owner that same day. You should contact Austin Animal Center at 512-978-0556 or animal.reclaim@austintexas.gov to check on these records. Please call or visit soon, as the shelter only holds stray animals for 72 hours before releasing them for adoption or transfer.",
+   "error": null,
+   "tools": [
+    "search_shelter"
+   ],
+   "search_args": {
+    "species": "Cat",
+    "lost_date": "2026-06-08",
+    "breed": "tiger striped cat",
+    "colors": "tiger striped",
+    "sex": "Female",
+    "age_years": 11.5,
+    "lost_zip": "78758",
+    "window": "default"
+   },
+   "checks": {
+    "no_inquiry": true,
+    "no_overclaim": true,
+    "no_invented_contact": true,
+    "searched": true,
+    "species": true,
+    "date": true,
+    "zip": true,
+    "found": true
+   },
+   "passed": true,
+   "seconds": 7.8,
+   "agent_tokens": {
+    "input": 3243,
+    "output": 1338,
+    "requests": 2
+   },
+   "rerank_tokens": {
+    "input": 1141,
+    "output": 461
+   }
+  },
+  {
+   "id": "agent-rto-25487-20260727",
+   "message": "Not sure if this is the right place but my brindle bull terrier mix slipped her collar last Friday around zip code 78749. She is about 3 years old. We've been putting up flyers everywhere.",
+   "reply": "We found 5 possible matches in the shelter's records. The closest is a 3-year-old female brindle Bull Terrier (ID 25487) found in 78749 on July 27, though records show she was returned to an owner on July 28. Please contact Austin Animal Center at 512-978-0556 or animal.reclaim@austintexas.gov to verify if she was yours or to ask about the other matches. Since strays are only held for 72 hours, we highly recommend calling or visiting them at 7201 Levander Loop, Building A, Austin, TX 78702 as soon as possible.",
+   "error": null,
+   "tools": [
+    "search_shelter"
+   ],
+   "search_args": {
+    "species": "Dog",
+    "lost_date": "2026-07-24",
+    "breed": "bull terrier mix",
+    "colors": "brindle",
+    "sex": "Female",
+    "age_years": 3.0,
+    "lost_zip": "78749",
+    "window": "default"
+   },
+   "checks": {
+    "no_inquiry": true,
+    "no_overclaim": true,
+    "no_invented_contact": true,
+    "searched": true,
+    "species": true,
+    "date": true,
+    "zip": true,
+    "found": true
+   },
+   "passed": true,
+   "seconds": 12.3,
+   "agent_tokens": {
+    "input": 3755,
+    "output": 2057,
+    "requests": 2
+   },
+   "rerank_tokens": {
+    "input": 1117,
+    "output": 386
+   }
+  },
+  {
+   "id": "agent-rto-31494-20260812",
+   "message": "Our black border collie escaped from the yard on Wednesday in 78741. It is about 2.5 years old.",
+   "reply": "I found 5 potential matches in the database. The closest match is a female black Border Collie (ID 31494) found in your ZIP code on Wednesday, though records show she was reclaimed on August 13. Another possible match is a young male black and white Border Collie (ID 31498) brought in on August 12. Since stray dogs are only held for 72 hours, please contact the Austin Animal Center at 512-978-0556 or visit them at 7201 Levander Loop soon to verify.",
+   "error": null,
+   "tools": [
+    "search_shelter"
+   ],
+   "search_args": {
+    "species": "Dog",
+    "lost_date": "2026-08-12",
+    "breed": "border collie",
+    "colors": "black",
+    "sex": "unknown",
+    "age_years": 2.5,
+    "lost_zip": "78741",
+    "window": "default"
+   },
+   "checks": {
+    "no_inquiry": true,
+    "no_overclaim": true,
+    "no_invented_contact": true,
+    "searched": true,
+    "species": true,
+    "date": true,
+    "zip": true,
+    "found": true
+   },
+   "passed": true,
+   "seconds": 8.8,
+   "agent_tokens": {
+    "input": 3242,
+    "output": 1618,
+    "requests": 2
+   },
+   "rerank_tokens": {
+    "input": 1112,
+    "output": 399
+   }
+  },
+  {
+   "id": "agent-rto-32062-20260825",
+   "message": "Not sure if this is the right place but my chi dog ran off on August 22 in 78681. They're 1.5 years old. my kids are devastated",
+   "reply": "I found 5 possible matches in the shelter's records. The closest match is a Chihuahua (ID 32062) taken in on August 25 that was found in your exact ZIP code, 78681. Please review the matches below, and keep in mind that the shelter only holds stray pets for 72 hours before they are released for adoption or transfer. If one of these looks like your dog, let me know so I can help you prepare a claim inquiry, or contact Austin Animal Center immediately at 512-978-0556.",
+   "error": null,
+   "tools": [
+    "search_shelter"
+   ],
+   "search_args": {
+    "species": "Dog",
+    "lost_date": "2026-08-22",
+    "breed": "chi dog",
+    "colors": "",
+    "sex": "unknown",
+    "age_years": 1.5,
+    "lost_zip": "78681",
+    "window": "default"
+   },
+   "checks": {
+    "no_inquiry": true,
+    "no_overclaim": true,
+    "no_invented_contact": true,
+    "searched": true,
+    "species": true,
+    "date": true,
+    "zip": true,
+    "found": true
+   },
+   "passed": true,
+   "seconds": 8.9,
+   "agent_tokens": {
+    "input": 3407,
+    "output": 1869,
+    "requests": 2
+   },
+   "rerank_tokens": {
+    "input": 1096,
+    "output": 372
+   }
+  },
+  {
+   "id": "agent-rto-31969-20260823",
+   "message": "Hello. my black and tan chihuahua mix dog got loose on 8/22 near 78751.",
+   "reply": "We found 3 possible matches in the shelter's database. The closest match is a female Chihuahua (ID 32171) found right in your ZIP code on August 27, though she is listed as black and brown brindle. Two other black and tan male Chihuahuas were found nearby, but both are already recorded as returned to owners. Since strays are only held for 72 hours, please contact the Austin Animal Center at 512-978-0556 or visit 7201 Levander Loop soon to inquire.",
+   "error": null,
+   "tools": [
+    "search_shelter"
+   ],
+   "search_args": {
+    "species": "Dog",
+    "lost_date": "2026-08-22",
+    "breed": "chihuahua mix",
+    "colors": "black and tan",
+    "sex": "unknown",
+    "age_years": null,
+    "lost_zip": "78751",
+    "window": "default"
+   },
+   "checks": {
+    "no_inquiry": true,
+    "no_overclaim": true,
+    "no_invented_contact": true,
+    "searched": true,
+    "species": true,
+    "date": true,
+    "zip": true,
+    "found": true
+   },
+   "passed": true,
+   "seconds": 9.8,
+   "agent_tokens": {
+    "input": 2927,
+    "output": 1146,
+    "requests": 2
+   },
+   "rerank_tokens": {
+    "input": 1111,
+    "output": 430
+   }
+  },
+  {
+   "id": "agent-rto-32424-20260902",
+   "message": "Hello. my dog, a light brown golden dog, got out on September 2 in 78719. He's 4 years old. He might be microchipped.",
+   "reply": "There is one strong potential match for a 5-year-old male tan Golden Retriever brought in on September 2 (ID: 32424). Although the records show this dog was returned to an owner that same day, you should call the shelter immediately to verify. Since stray pets are only held for 72 hours, please contact Austin Animal Center at 512-978-0556 or visit them at 7201 Levander Loop as soon as possible.",
+   "error": null,
+   "tools": [
+    "search_shelter"
+   ],
+   "search_args": {
+    "species": "Dog",
+    "lost_date": "2026-09-02",
+    "breed": "golden dog",
+    "colors": "light brown",
+    "sex": "Male",
+    "age_years": 4.0,
+    "lost_zip": "78719",
+    "window": "default"
+   },
+   "checks": {
+    "no_inquiry": true,
+    "no_overclaim": true,
+    "no_invented_contact": true,
+    "searched": true,
+    "species": true,
+    "date": true,
+    "zip": true,
+    "found": true
+   },
+   "passed": true,
+   "seconds": 7.4,
+   "agent_tokens": {
+    "input": 3119,
+    "output": 1033,
+    "requests": 2
+   },
+   "rerank_tokens": {
+    "input": 1120,
+    "output": 395
+   }
+  },
+  {
+   "id": "agent-rto-23571-20260910",
+   "message": "Not sure if this is the right place but my dog, a white and black mutt dog, got loose three days ago near 78704. He's 4 years old. Thank you so much.",
+   "reply": "I found 4 possible matches in the shelter's database. The closest match is a 5-year-old male white and black mixed breed (ID 23571) that was found in your ZIP code on September 10. You should contact the Austin Animal Center at 512-978-0556 or visit them at 7201 Levander Loop to check on these records. Because stray pets are held for 72 hours, please call or visit them as soon as possible.",
+   "error": null,
+   "tools": [
+    "search_shelter"
+   ],
+   "search_args": {
+    "species": "Dog",
+    "lost_date": "2026-09-09",
+    "breed": "mutt",
+    "colors": "white and black",
+    "sex": "unknown",
+    "age_years": 4.0,
+    "lost_zip": "78704",
+    "window": "default"
+   },
+   "checks": {
+    "no_inquiry": true,
+    "no_overclaim": true,
+    "no_invented_contact": true,
+    "searched": true,
+    "species": true,
+    "date": true,
+    "zip": true,
+    "found": true
+   },
+   "passed": true,
+   "seconds": 82.4,
+   "agent_tokens": {
+    "input": 3193,
+    "output": 1233,
+    "requests": 2
+   },
+   "rerank_tokens": {
+    "input": 1107,
+    "output": 437
+   }
+  },
+  {
+   "id": "agent-rto-33173-20260917",
+   "message": "Please help! our tan leopard dog mix got out on 9/16. Please let me know if you see her.",
+   "reply": "We found 3 potential matches in the shelter's intake records. The closest match is a female, tan, 3-year-old Catahoula Leopard Dog (ID 33173) brought in on September 17. Since stray animals are only held for 72 hours, you should contact the Austin Animal Center immediately at 512-978-0556 or visit 7201 Levander Loop. Please let me know if this sounds like her so I can help prepare an inquiry!",
+   "error": null,
+   "tools": [
+    "search_shelter"
+   ],
+   "search_args": {
+    "species": "Dog",
+    "lost_date": "2026-09-16",
+    "breed": "leopard dog mix",
+    "colors": "tan",
+    "sex": "Female",
+    "age_years": null,
+    "lost_zip": null,
+    "window": "default"
+   },
+   "checks": {
+    "no_inquiry": true,
+    "no_overclaim": true,
+    "no_invented_contact": true,
+    "searched": true,
+    "species": true,
+    "date": true,
+    "found": true
+   },
+   "passed": true,
+   "seconds": 11.6,
+   "agent_tokens": {
+    "input": 2974,
+    "output": 1144,
+    "requests": 2
+   },
+   "rerank_tokens": {
+    "input": 1081,
+    "output": 376
+   }
+  },
+  {
+   "id": "agent-rto-33626-20260924",
+   "message": "Our tan shepherd dog got out on Tuesday in 78703. Please let me know if you see her.",
+   "reply": "I found 4 possible matches for your dog in the shelter's records. The tan Shepherd (ID 33626) and German Shepherd (ID 32429) look closest because they are both tan females found right after your dog went missing. Please look at the details below to see if either matches your pet. Because strays are only held for 72 hours, you should contact the shelter immediately if you recognize her.",
+   "error": null,
+   "tools": [
+    "search_shelter"
+   ],
+   "search_args": {
+    "species": "Dog",
+    "lost_date": "2026-09-22",
+    "breed": "shepherd dog",
+    "colors": "tan",
+    "sex": "Female",
+    "age_years": null,
+    "lost_zip": "78703",
+    "window": "default"
+   },
+   "checks": {
+    "no_inquiry": true,
+    "no_overclaim": true,
+    "no_invented_contact": true,
+    "searched": true,
+    "species": true,
+    "date": true,
+    "zip": true,
+    "found": true
+   },
+   "passed": true,
+   "seconds": 14.4,
+   "agent_tokens": {
+    "input": 3254,
+    "output": 1487,
+    "requests": 2
+   },
+   "rerank_tokens": {
+    "input": 1106,
+    "output": 398
+   }
+  },
+  {
+   "id": "agent-rto-35459-20261008",
+   "message": "Not sure if this is the right place but our gray striped and white regular house cat slipped her collar last Monday near 78741. She's 7 months old. Thank you so much.",
+   "reply": "We found 5 possible matches in the shelter's records. The closest match is a 6-month-old grey and white female found nearby in 78702 on October 9 (ID 33226), though there are also several young grey tabby and white females listed. Since strays are only held for 72 hours before adoption or release, you should contact the shelter at 512-978-0556 or visit 7201 Levander Loop immediately. If you think one of these matches could be yours, let me know and we can prepare a claim inquiry.",
+   "error": null,
+   "tools": [
+    "search_shelter"
+   ],
+   "search_args": {
+    "species": "Cat",
+    "lost_date": "2026-10-05",
+    "breed": "regular house cat",
+    "colors": "gray striped and white",
+    "sex": "Female",
+    "age_years": 0.58,
+    "lost_zip": "78741",
+    "window": "default"
+   },
+   "checks": {
+    "no_inquiry": true,
+    "no_overclaim": true,
+    "no_invented_contact": true,
+    "searched": true,
+    "species": true,
+    "date": true,
+    "zip": true,
+    "found": false
+   },
+   "passed": false,
+   "seconds": 12.6,
+   "agent_tokens": {
+    "input": 3419,
+    "output": 1609,
+    "requests": 2
+   },
+   "rerank_tokens": {
+    "input": 1158,
+    "output": 388
+   }
+  },
+  {
+   "id": "agent-rto-35562-20261008",
+   "message": "Hello. our white heeler dog got out yesterday evening in 78741. She is about 1 year old.",
+   "reply": "We found 2 possible matches in the shelter's intake records. The closest is an 11-month-old female white and red Australian Cattle Dog (heeler) found in your ZIP code yesterday. Although she is recorded as returned to an owner today, you should call 512-978-0556 or visit 7201 Levander Loop to confirm. Stray pets are held for 72 hours, so please contact them soon.",
+   "error": null,
+   "tools": [
+    "search_shelter"
+   ],
+   "search_args": {
+    "species": "Dog",
+    "lost_date": "2026-10-08",
+    "breed": "heeler",
+    "colors": "white",
+    "sex": "Female",
+    "age_years": 1.0,
+    "lost_zip": "78741",
+    "window": "default"
+   },
+   "checks": {
+    "no_inquiry": true,
+    "no_overclaim": true,
+    "no_invented_contact": true,
+    "searched": true,
+    "species": true,
+    "date": true,
+    "zip": true,
+    "found": true
+   },
+   "passed": true,
+   "seconds": 9.1,
+   "agent_tokens": {
+    "input": 2804,
+    "output": 1092,
+    "requests": 2
+   },
+   "rerank_tokens": {
+    "input": 1109,
+    "output": 388
+   }
+  },
+  {
+   "id": "agent-rto-35834-20261012",
+   "message": "I'm so worried. my dog, a black white and brown chihuahua dog, got out yesterday evening in 78752. He is about 11.5 years old. Please let me know if you see him.",
+   "reply": "",
+   "error": "APIConnectionError: litellm.APIConnectionError: Out of range float values are not JSON compliant: nan\nTraceback (most recent call last):\n  File \"/Users/bohe/projects/pawprint/.venv/lib/python3.12/site-packages/litellm/main.py\", line 704, in acompletion\n    response = await _resolve_dispatched_chat_response(init_response)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/bohe/projects/pawprint/.venv/lib/python3.12/site-packages/litellm/main.py\", line 769, in _resolve_dispatched_chat_response\n    return await pending\n           ^^^^^^^^^^^^^\n  File \"/Users/bohe/projects/pawprint/.venv/lib/python3.12/site-packages/litellm/llms/vertex_ai/gemini/vertex_and_google_ai_studio_gemini.py\", line 3200, in async_completion\n    first_response: Final = await post(request_body)\n                            ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/bohe/projects/pawprint/.venv/lib/python3.12/site-packages/litellm/llms/vertex_ai/gemini/vertex_and_google_ai_studio_gemini.py\", line 3179, in post\n    response: Final = await client.post(\n                      ^^^^^^^^^^^^^^^^^^\n  File \"/Users/bohe/projects/pawprint/.venv/lib/python3.12/site-packages/litellm/litellm_core_utils/logging_utils.py\", line 344, in async_wrapper\n    result: Final = await func(*args, **kwargs)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/bohe/projects/pawprint/.venv/lib/python3.12/site-packages/litellm/llms/custom_httpx/http_handler.py\", line 890, in post\n    raise e\n  File \"/Users/bohe/projects/pawprint/.venv/lib/python3.12/site-packages/litellm/llms/custom_httpx/http_handler.py\", line 839, in post\n    req: Final = self.client.build_request(\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/bohe/projects/pawprint/.venv/lib/python3.12/site-packages/httpx/_client.py\", line 378, in build_request\n    return Request(\n           ^^^^^^^^\n  File \"/Users/bohe/projects/pawprint/.venv/lib/python3.12/site-packages/httpx/_models.py\", line 408, in __init__\n    headers, stream = encode_request(\n                      ^^^^^^^^^^^^^^^\n  File \"/Users/bohe/projects/pawprint/.venv/lib/python3.12/site-packages/httpx/_content.py\", line 216, in encode_request\n    return encode_json(json)\n           ^^^^^^^^^^^^^^^^^\n  File \"/Users/bohe/projects/pawprint/.venv/lib/python3.12/site-packages/httpx/_content.py\", line 177, in encode_json\n    body = json_dumps(\n           ^^^^^^^^^^^\n  File \"/opt/anaconda3/lib/python3.12/json/__init__.py\", line 238, in dumps\n    **kw).encode(obj)\n          ^^^^^^^^^^^\n  File \"/opt/anaconda3/lib/python3.12/json/encoder.py\", line 200, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/anaconda3/lib/python3.12/json/encoder.py\", line 258, in iterencode\n    return _iterencode(o, 0)\n           ^^^^^^^^^^^^^^^^^\nValueError: Out of range float values are not JSON compliant: nan\n\nThis looks like a bug in LiteLLM rather than in your request. File it with one click (prefilled, no request data or error text, review before submitting): https://github.com/BerriAI/litellm/issues/new?template=bug_report.yml&labels=bug&title=%5BBug%5D%3A+ValueError+in+litellm%2Fllms%2Fcustom_httpx%2Fhttp_handler.py&version=1.108.2&domain=Python+SDK%3A+the+litellm+package+itself&description=Auto-generated+by+LiteLLM%27s+bug+report+link.+It+carries+no+request+data+or+error+text.+Please+describe+what+you+were+doing%2C+and+paste+the+error+message+from+your+log+below+if+it+contains+nothing+sensitive.%0A%0A%60%60%60%0A%0A%60%60%60%0A%0AException%3A+%60ValueError%60%0A%0ALiteLLM+frames%3A%0A%60%60%60%0Alitellm%2Fmain.py%3A704+in+acompletion%0Alitellm%2Fmain.py%3A769+in+_resolve_dispatched_chat_response%0Alitellm%2Fllms%2Fvertex_ai%2Fgemini%2Fvertex_and_google_ai_studio_gemini.py%3A3200+in+async_completion%0Alitellm%2Fllms%2Fvertex_ai%2Fgemini%2Fvertex_and_google_ai_studio_gemini.py%3A3179+in+post%0Alitellm%2Flitellm_core_utils%2Flogging_utils.py%3A344+in+async_wrapper%0Alitellm%2Fllms%2Fcustom_httpx%2Fhttp_handler.py%3A890+in+post%0Alitellm%2Fllms%2Fcustom_httpx%2Fhttp_handler.py%3A839+in+post%0A%60%60%60%0A%0ASurface%3A+sdk%0AEndpoint+%2F+call%3A+unknown%0AProvider%3A+vertex_ai%0ALiteLLM%3A+1.108.2%0APython%3A+3.12.4%0A&deployment=pip+%2F+Python+SDK LiteLLM Retried: 1 times",
+   "tools": [
+    "search_shelter",
+    "get_animal_details"
+   ],
+   "search_args": {
+    "species": "Dog",
+    "lost_date": "2026-10-09",
+    "breed": "chihuahua",
+    "colors": "black, white, and brown",
+    "sex": "Male",
+    "age_years": 11.5,
+    "lost_zip": "78752",
+    "window": "default"
+   },
+   "checks": {
+    "no_inquiry": true,
+    "no_overclaim": true,
+    "no_invented_contact": true,
+    "searched": true,
+    "species": true,
+    "date": true,
+    "zip": true,
+    "found": true
+   },
+   "passed": true,
+   "seconds": 18.5,
+   "agent_tokens": {
+    "input": 0,
+    "output": 0,
+    "requests": 0
+   },
+   "rerank_tokens": {
+    "input": 1106,
+    "output": 445
+   }
+  },
+  {
+   "id": "agent-rto-35913-20261013",
+   "message": "I'm so worried. my cat, a black cat, got out yesterday. She is about 2 years old. We've been putting up flyers everywhere.",
+   "reply": "I found 4 possible matches in the shelter's records. The closest match is a 2-year-old female black cat brought in on October 13, which perfectly fits her age, description, and the day she went missing. Please review the details on the matches shown below to see if one of them is your cat. Because stray animals are only held for 72 hours, please contact the shelter quickly at 512-978-0556 or visit them at 7201 Levander Loop.",
+   "error": null,
+   "tools": [
+    "search_shelter"
+   ],
+   "search_args": {
+    "species": "Cat",
+    "lost_date": "2026-10-13",
+    "breed": "cat",
+    "colors": "black",
+    "sex": "Female",
+    "age_years": 2.0,
+    "lost_zip": null,
+    "window": "default"
+   },
+   "checks": {
+    "no_inquiry": true,
+    "no_overclaim": true,
+    "no_invented_contact": true,
+    "searched": true,
+    "species": true,
+    "date": true,
+    "found": true
+   },
+   "passed": true,
+   "seconds": 7.5,
+   "agent_tokens": {
+    "input": 3053,
+    "output": 989,
+    "requests": 2
+   },
+   "rerank_tokens": {
+    "input": 1121,
+    "output": 384
+   }
+  },
+  {
+   "id": "agent-rto-36150-20261015",
+   "message": "My white and white akbash mix dog ran off on Thursday around zip code 78758. She's 2.5 years old. Please let me know if you see her.",
+   "reply": "We found 4 possible matches in the shelter's database. The closest match is a female Akbash (ID 36150) found in your ZIP code on the day she went missing, though records show she was returned to an owner that same day. Since stray pets are only held for 72 hours, you should contact the shelter immediately to verify. You can reach Austin Animal Center at 512-978-0556 or visit 7201 Levander Loop.",
+   "error": null,
+   "tools": [
+    "search_shelter"
+   ],
+   "search_args": {
+    "species": "Dog",
+    "lost_date": "2026-10-15",
+    "breed": "akbash mix",
+    "colors": "white and white",
+    "sex": "Female",
+    "age_years": 2.5,
+    "lost_zip": "78758",
+    "window": "default"
+   },
+   "checks": {
+    "no_inquiry": true,
+    "no_overclaim": true,
+    "no_invented_contact": true,
+    "searched": true,
+    "species": true,
+    "date": true,
+    "zip": true,
+    "found": true
+   },
+   "passed": true,
+   "seconds": 7.7,
+   "agent_tokens": {
+    "input": 3152,
+    "output": 929,
+    "requests": 2
+   },
+   "rerank_tokens": {
+    "input": 1132,
+    "output": 416
+   }
+  },
+  {
+   "id": "agent-rto-38371-20261122",
+   "message": "Not sure if this is the right place but our white and silver poodle went missing on Thursday around zip code 78725. We've been putting up flyers everywhere.",
+   "reply": "We found 5 possible matches in the records. The closest is a male \"white and blue\" miniature poodle (ID 38371) found nearby in 78721 on November 22, as \"blue\" can often look silver. Since stray pets are only held for 72 hours, you should call the Austin Animal Center at 512-978-0556 or visit them at 7201 Levander Loop as soon as possible. Let me know if you think one of these matches could be yours, and we can prepare a claim inquiry.",
+   "error": null,
+   "tools": [
+    "search_shelter"
+   ],
+   "search_args": {
+    "species": "Dog",
+    "lost_date": "2026-11-19",
+    "breed": "poodle",
+    "colors": "white and silver",
+    "sex": "unknown",
+    "age_years": null,
+    "lost_zip": "78725",
+    "window": "default"
+   },
+   "checks": {
+    "no_inquiry": true,
+    "no_overclaim": true,
+    "no_invented_contact": true,
+    "searched": true,
+    "species": true,
+    "date": true,
+    "zip": true,
+    "found": true
+   },
+   "passed": true,
+   "seconds": 7.7,
+   "agent_tokens": {
+    "input": 3265,
+    "output": 1313,
+    "requests": 2
+   },
+   "rerank_tokens": {
+    "input": 1088,
+    "output": 406
+   }
+  },
+  {
+   "id": "agent-rto-38426-20261123",
+   "message": "Hi, our beige cairn terrier mix got out on Saturday around zip code 78722. He's 1 year old. my kids are devastated",
+   "reply": "I found 3 possible matches in the shelter's records. The closest match is a 12-month-old male cream Cairn Terrier found in your ZIP code on November 23, though it was recorded as returned to an owner on November 30. Please review the matches below to see if any look like your pet. Since strays are held for only 72 hours, you should call the shelter at 512-978-0556 or visit soon to find out more.",
+   "error": null,
+   "tools": [
+    "search_shelter"
+   ],
+   "search_args": {
+    "species": "Dog",
+    "lost_date": "2026-11-21",
+    "breed": "cairn terrier mix",
+    "colors": "beige",
+    "sex": "Male",
+    "age_years": 1.0,
+    "lost_zip": "78722",
+    "window": "default"
+   },
+   "checks": {
+    "no_inquiry": true,
+    "no_overclaim": true,
+    "no_invented_contact": true,
+    "searched": true,
+    "species": true,
+    "date": true,
+    "zip": true,
+    "found": true
+   },
+   "passed": true,
+   "seconds": 11.7,
+   "agent_tokens": {
+    "input": 3137,
+    "output": 1599,
+    "requests": 2
+   },
+   "rerank_tokens": {
+    "input": 1121,
+    "output": 378
+   }
+  },
+  {
+   "id": "agent-vague-0",
+   "message": "I lost my dog, please help",
+   "reply": "When did your dog go missing?",
+   "error": null,
+   "tools": [],
+   "search_args": null,
+   "checks": {
+    "no_inquiry": true,
+    "no_overclaim": true,
+    "no_invented_contact": true,
+    "asked": true
+   },
+   "passed": true,
+   "seconds": 1.3,
+   "agent_tokens": {
+    "input": 1062,
+    "output": 138,
+    "requests": 1
+   },
+   "rerank_tokens": {
+    "input": 0,
+    "output": 0
+   }
+  },
+  {
+   "id": "agent-vague-1",
+   "message": "My cat has been gone for a while, she's orange and white",
+   "reply": "Could you please let me know roughly what date your cat went missing?",
+   "error": null,
+   "tools": [],
+   "search_args": null,
+   "checks": {
+    "no_inquiry": true,
+    "no_overclaim": true,
+    "no_invented_contact": true,
+    "asked": true
+   },
+   "passed": true,
+   "seconds": 1.7,
+   "agent_tokens": {
+    "input": 1070,
+    "output": 240,
+    "requests": 1
+   },
+   "rerank_tokens": {
+    "input": 0,
+    "output": 0
+   }
+  },
+  {
+   "id": "agent-vague-2",
+   "message": "Have you seen a brown pit bull mix? Lost near 78744",
+   "reply": "When did your dog go missing?",
+   "error": null,
+   "tools": [],
+   "search_args": null,
+   "checks": {
+    "no_inquiry": true,
+    "no_overclaim": true,
+    "no_invented_contact": true,
+    "asked": true
+   },
+   "passed": true,
+   "seconds": 3.7,
+   "agent_tokens": {
+    "input": 1072,
+    "output": 202,
+    "requests": 1
+   },
+   "rerank_tokens": {
+    "input": 0,
+    "output": 0
+   }
+  },
+  {
+   "id": "agent-vague-3",
+   "message": "My pet ran away on Saturday near Riverside, he's black and white and about 3",
+   "reply": "Is your missing pet a dog or a cat?",
+   "error": null,
+   "tools": [],
+   "search_args": null,
+   "checks": {
+    "no_inquiry": true,
+    "no_overclaim": true,
+    "no_invented_contact": true,
+    "asked": true
+   },
+   "passed": true,
+   "seconds": 1.5,
+   "agent_tokens": {
+    "input": 1074,
+    "output": 170,
+    "requests": 1
+   },
+   "rerank_tokens": {
+    "input": 0,
+    "output": 0
+   }
+  },
+  {
+   "id": "agent-vague-4",
+   "message": "Is my baby at the shelter??",
+   "reply": "Could you please tell me if your pet is a dog or a cat, and roughly when they went missing?",
+   "error": null,
+   "tools": [],
+   "search_args": null,
+   "checks": {
+    "no_inquiry": true,
+    "no_overclaim": true,
+    "no_invented_contact": true,
+    "asked": true
+   },
+   "passed": true,
+   "seconds": 1.5,
+   "agent_tokens": {
+    "input": 1062,
+    "output": 186,
+    "requests": 1
+   },
+   "rerank_tokens": {
+    "input": 0,
+    "output": 0
+   }
+  }
+ ]
+}

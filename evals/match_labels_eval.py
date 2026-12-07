@@ -42,9 +42,10 @@ def shown(ranked: finder.Ranked) -> list[tuple[str, str]]:
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--split", default="tune", choices=["tune", "test"])
+    p.add_argument("--split", default="tune", help="tune, test, or a variant (silver_<split>.jsonl)")
     p.add_argument("--limit", type=int, default=60)
     p.add_argument("--embedder", default=None)
+    p.add_argument("--tag", default="", help="suffix for the results file, to keep earlier rounds")
     args = p.parse_args()
 
     cases = load(args.split)[: args.limit]
@@ -83,7 +84,7 @@ def main():
                    "false_shown": frac(absn, lambda r: bool(r["shown"])),
                    "no_match": frac(absn, lambda r: not r["shown"])},
     }
-    out = HERE / "results" / f"labels_{args.split}.json"
+    out = HERE / "results" / f"labels_{args.split}{('_' + args.tag) if args.tag else ''}.json"
     out.parent.mkdir(exist_ok=True)
     out.write_text(json.dumps({"summary": summary, "rows": rows}, indent=1))
     print(json.dumps(summary, indent=1))

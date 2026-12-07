@@ -1,0 +1,2609 @@
+{
+ "summary": {
+  "cases": 60,
+  "errors": 1,
+  "present": {
+   "n": 59,
+   "answer_strong": 0.3220338983050847,
+   "answer_shown": 0.8813559322033898,
+   "any_strong": 0.3898305084745763
+  },
+  "absent": {
+   "n": 60,
+   "false_strong": 0.03333333333333333,
+   "false_shown": 0.95,
+   "no_match": 0.05
+  }
+ },
+ "rows": [
+  {
+   "id": "rto-21047-20260202",
+   "kind": "present",
+   "difficulty": "hard",
+   "shown": [
+    [
+     "21064@202602031056",
+     "possible"
+    ],
+    [
+     "21385@202602110923",
+     "possible"
+    ],
+    [
+     "21125@202602041112",
+     "possible"
+    ],
+    [
+     "21047@202602021828",
+     "possible"
+    ],
+    [
+     "21522@202602131605",
+     "possible"
+    ]
+   ],
+   "answer_label": "possible"
+  },
+  {
+   "id": "rto-21047-20260202",
+   "kind": "absent",
+   "difficulty": "hard",
+   "shown": [
+    [
+     "21064@202602031056",
+     "possible"
+    ],
+    [
+     "21385@202602110923",
+     "possible"
+    ],
+    [
+     "21125@202602041112",
+     "possible"
+    ],
+    [
+     "21522@202602131605",
+     "possible"
+    ],
+    [
+     "13673@202602040240",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-21078-20260203",
+   "kind": "present",
+   "difficulty": "easy",
+   "shown": [
+    [
+     "21078@202602031206",
+     "possible"
+    ]
+   ],
+   "answer_label": "possible"
+  },
+  {
+   "id": "rto-21078-20260203",
+   "kind": "absent",
+   "difficulty": "easy",
+   "shown": [
+    [
+     "20987@202602011153",
+     "possible"
+    ],
+    [
+     "20979@202602010815",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-21085-20260203",
+   "kind": "present",
+   "difficulty": "hard",
+   "shown": [
+    [
+     "21085@202602031422",
+     "possible"
+    ],
+    [
+     "21253@202602070323",
+     "possible"
+    ],
+    [
+     "21225@202602061134",
+     "possible"
+    ]
+   ],
+   "answer_label": "possible"
+  },
+  {
+   "id": "rto-21085-20260203",
+   "kind": "absent",
+   "difficulty": "hard",
+   "shown": [
+    [
+     "21253@202602070323",
+     "possible"
+    ],
+    [
+     "21067@202602031138",
+     "possible"
+    ],
+    [
+     "21064@202602031056",
+     "possible"
+    ],
+    [
+     "21225@202602061134",
+     "possible"
+    ],
+    [
+     "21135@202602041151",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-21125-20260204",
+   "kind": "present",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "21125@202602041112",
+     "possible"
+    ],
+    [
+     "21522@202602131605",
+     "possible"
+    ],
+    [
+     "20964@202601311851",
+     "possible"
+    ]
+   ],
+   "answer_label": "possible"
+  },
+  {
+   "id": "rto-21125-20260204",
+   "kind": "absent",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "21522@202602131605",
+     "possible"
+    ],
+    [
+     "20964@202601311851",
+     "possible"
+    ],
+    [
+     "21344@202602101132",
+     "possible"
+    ],
+    [
+     "20923@202601301045",
+     "possible"
+    ],
+    [
+     "21354@202602101251",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-21129-20260204",
+   "kind": "present",
+   "difficulty": "hard",
+   "shown": [
+    [
+     "17746@202602171426",
+     "possible"
+    ],
+    [
+     "21129@202602041126",
+     "possible"
+    ]
+   ],
+   "answer_label": "possible"
+  },
+  {
+   "id": "rto-21129-20260204",
+   "kind": "absent",
+   "difficulty": "hard",
+   "shown": [
+    [
+     "17746@202602171426",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-21158-20260205",
+   "kind": "present",
+   "difficulty": "hard",
+   "shown": [
+    [
+     "21158@202602051624",
+     "possible"
+    ],
+    [
+     "21226@202602061134",
+     "possible"
+    ]
+   ],
+   "answer_label": "possible"
+  },
+  {
+   "id": "rto-21158-20260205",
+   "kind": "absent",
+   "difficulty": "hard",
+   "shown": [
+    [
+     "21226@202602061134",
+     "possible"
+    ],
+    [
+     "21433@202602111620",
+     "possible"
+    ],
+    [
+     "21432@202602111620",
+     "possible"
+    ],
+    [
+     "21359@202602101359",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-21253-20260207",
+   "kind": "present",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "21253@202602070323",
+     "possible"
+    ],
+    [
+     "21608@202602171054",
+     "possible"
+    ]
+   ],
+   "answer_label": "possible"
+  },
+  {
+   "id": "rto-21253-20260207",
+   "kind": "absent",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "21608@202602171054",
+     "possible"
+    ],
+    [
+     "21225@202602061134",
+     "possible"
+    ],
+    [
+     "21738@202602191443",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-21332-20260209",
+   "kind": "present",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "21332@202602091608",
+     "strong"
+    ],
+    [
+     "21737@202602191418",
+     "possible"
+    ]
+   ],
+   "answer_label": "strong"
+  },
+  {
+   "id": "rto-21332-20260209",
+   "kind": "absent",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "21737@202602191418",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-21368-20260210",
+   "kind": "present",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "21362@202602101412",
+     "strong"
+    ],
+    [
+     "21368@202602101523",
+     "possible"
+    ],
+    [
+     "21361@202602101405",
+     "possible"
+    ],
+    [
+     "21506@202602131127",
+     "possible"
+    ]
+   ],
+   "answer_label": "possible"
+  },
+  {
+   "id": "rto-21368-20260210",
+   "kind": "absent",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "21362@202602101412",
+     "strong"
+    ],
+    [
+     "21361@202602101405",
+     "possible"
+    ],
+    [
+     "21506@202602131127",
+     "possible"
+    ],
+    [
+     "21826@202602211236",
+     "possible"
+    ],
+    [
+     "21523@202602131559",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-21372-20260210",
+   "kind": "present",
+   "error": "rerank failed (TypeError); showing hybrid order"
+  },
+  {
+   "id": "rto-21372-20260210",
+   "kind": "absent",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "21344@202602101132",
+     "possible"
+    ],
+    [
+     "21297@202602081625",
+     "possible"
+    ],
+    [
+     "21337@202602100813",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-21493-20260212",
+   "kind": "present",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "21493@202602121715",
+     "strong"
+    ],
+    [
+     "21610@202602171126",
+     "possible"
+    ],
+    [
+     "21859@202602221245",
+     "possible"
+    ]
+   ],
+   "answer_label": "strong"
+  },
+  {
+   "id": "rto-21493-20260212",
+   "kind": "absent",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "21859@202602221245",
+     "possible"
+    ],
+    [
+     "21847@202602221022",
+     "possible"
+    ],
+    [
+     "21610@202602171126",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-21523-20260213",
+   "kind": "present",
+   "difficulty": "hard",
+   "shown": [
+    [
+     "21523@202602131559",
+     "possible"
+    ],
+    [
+     "21597@202602170735",
+     "possible"
+    ],
+    [
+     "21796@202602202300",
+     "possible"
+    ],
+    [
+     "21681@202602181203",
+     "possible"
+    ],
+    [
+     "21791@202602202243",
+     "possible"
+    ]
+   ],
+   "answer_label": "possible"
+  },
+  {
+   "id": "rto-21523-20260213",
+   "kind": "absent",
+   "difficulty": "hard",
+   "shown": [
+    [
+     "21186@202602101340",
+     "possible"
+    ],
+    [
+     "21404@202602111218",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-21594-20260216",
+   "kind": "present",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "21594@202602162146",
+     "strong"
+    ],
+    [
+     "21595@202602162146",
+     "possible"
+    ],
+    [
+     "21557@202602151143",
+     "possible"
+    ],
+    [
+     "21599@202602170832",
+     "possible"
+    ]
+   ],
+   "answer_label": "strong"
+  },
+  {
+   "id": "rto-21594-20260216",
+   "kind": "absent",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "21595@202602162146",
+     "possible"
+    ],
+    [
+     "22082@202602271145",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-21601-20260217",
+   "kind": "present",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "21601@202602171015",
+     "strong"
+    ],
+    [
+     "21903@202602231324",
+     "possible"
+    ],
+    [
+     "21943@202602241539",
+     "possible"
+    ]
+   ],
+   "answer_label": "strong"
+  },
+  {
+   "id": "rto-21601-20260217",
+   "kind": "absent",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "21943@202602241539",
+     "possible"
+    ],
+    [
+     "21903@202602231324",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-21604-20260217",
+   "kind": "present",
+   "difficulty": "easy",
+   "shown": [
+    [
+     "21604@202602171035",
+     "strong"
+    ],
+    [
+     "21894@202602231137",
+     "possible"
+    ],
+    [
+     "21878@202602221616",
+     "possible"
+    ],
+    [
+     "21877@202602221616",
+     "possible"
+    ],
+    [
+     "21826@202602211236",
+     "possible"
+    ]
+   ],
+   "answer_label": "strong"
+  },
+  {
+   "id": "rto-21604-20260217",
+   "kind": "absent",
+   "difficulty": "easy",
+   "shown": [
+    [
+     "21894@202602231137",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-21689-20260218",
+   "kind": "present",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "21689@202602181335",
+     "strong"
+    ],
+    [
+     "22246@202603031235",
+     "possible"
+    ],
+    [
+     "21822@202602211043",
+     "possible"
+    ],
+    [
+     "22041@202602261733",
+     "possible"
+    ],
+    [
+     "21572@202602160806",
+     "possible"
+    ]
+   ],
+   "answer_label": "strong"
+  },
+  {
+   "id": "rto-21689-20260218",
+   "kind": "absent",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "22246@202603031235",
+     "possible"
+    ],
+    [
+     "21822@202602211043",
+     "possible"
+    ],
+    [
+     "22041@202602261733",
+     "possible"
+    ],
+    [
+     "21945@202602241609",
+     "possible"
+    ],
+    [
+     "21844@202602220919",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-21737-20260219",
+   "kind": "present",
+   "difficulty": "easy",
+   "shown": [
+    [
+     "21737@202602191418",
+     "possible"
+    ]
+   ],
+   "answer_label": "possible"
+  },
+  {
+   "id": "rto-21737-20260219",
+   "kind": "absent",
+   "difficulty": "easy",
+   "shown": [
+    [
+     "21977@202602251141",
+     "possible"
+    ],
+    [
+     "22152@202602281425",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-21756-20260220",
+   "kind": "present",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "21693@202602181425",
+     "strong"
+    ],
+    [
+     "21757@202602201219",
+     "possible"
+    ],
+    [
+     "21682@202602181203",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-21756-20260220",
+   "kind": "absent",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "21693@202602181425",
+     "possible"
+    ],
+    [
+     "21757@202602201219",
+     "possible"
+    ],
+    [
+     "21682@202602181203",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-21835-20260221",
+   "kind": "present",
+   "difficulty": "hard",
+   "shown": [
+    [
+     "21835@202602211814",
+     "possible"
+    ],
+    [
+     "21820@202602211032",
+     "possible"
+    ],
+    [
+     "15072@202602241211",
+     "possible"
+    ],
+    [
+     "15072@202602241028",
+     "possible"
+    ],
+    [
+     "21738@202602191443",
+     "possible"
+    ]
+   ],
+   "answer_label": "possible"
+  },
+  {
+   "id": "rto-21835-20260221",
+   "kind": "absent",
+   "difficulty": "hard",
+   "shown": [
+    [
+     "15072@202602241211",
+     "possible"
+    ],
+    [
+     "15072@202602241028",
+     "possible"
+    ],
+    [
+     "21820@202602211032",
+     "possible"
+    ],
+    [
+     "21738@202602191443",
+     "possible"
+    ],
+    [
+     "21928@202602241235",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-21847-20260222",
+   "kind": "present",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "21847@202602221022",
+     "strong"
+    ],
+    [
+     "21867@202602221406",
+     "possible"
+    ],
+    [
+     "22064@202602261753",
+     "possible"
+    ]
+   ],
+   "answer_label": "strong"
+  },
+  {
+   "id": "rto-21847-20260222",
+   "kind": "absent",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "21867@202602221406",
+     "possible"
+    ],
+    [
+     "22165@202603011300",
+     "possible"
+    ],
+    [
+     "21863@202602221332",
+     "possible"
+    ],
+    [
+     "22064@202602261753",
+     "possible"
+    ],
+    [
+     "21263@202602191132",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-21913-20260223",
+   "kind": "present",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "21913@202602231742",
+     "strong"
+    ],
+    [
+     "22066@202602261803",
+     "possible"
+    ],
+    [
+     "22190@202603021210",
+     "possible"
+    ],
+    [
+     "21906@202602231500",
+     "possible"
+    ],
+    [
+     "21870@202602221427",
+     "possible"
+    ]
+   ],
+   "answer_label": "strong"
+  },
+  {
+   "id": "rto-21913-20260223",
+   "kind": "absent",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "21906@202602231500",
+     "possible"
+    ],
+    [
+     "22066@202602261803",
+     "possible"
+    ],
+    [
+     "22190@202603021210",
+     "possible"
+    ],
+    [
+     "22064@202602261753",
+     "possible"
+    ],
+    [
+     "21870@202602221427",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-21979-20260225",
+   "kind": "present",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "21979@202602251200",
+     "strong"
+    ],
+    [
+     "21961@202602250919",
+     "possible"
+    ],
+    [
+     "21962@202602250919",
+     "possible"
+    ]
+   ],
+   "answer_label": "strong"
+  },
+  {
+   "id": "rto-21979-20260225",
+   "kind": "absent",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "22119@202602271620",
+     "possible"
+    ],
+    [
+     "22241@202603031023",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-22006-20260226",
+   "kind": "present",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "22006@202602261415",
+     "possible"
+    ],
+    [
+     "21883@202602231040",
+     "possible"
+    ],
+    [
+     "22076@202602271032",
+     "possible"
+    ]
+   ],
+   "answer_label": "possible"
+  },
+  {
+   "id": "rto-22006-20260226",
+   "kind": "absent",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "21951@202602242051",
+     "possible"
+    ],
+    [
+     "22076@202602271032",
+     "possible"
+    ],
+    [
+     "22070@202603011303",
+     "possible"
+    ],
+    [
+     "22136@202602281106",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-22037-20260226",
+   "kind": "present",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "22031@202602261437",
+     "strong"
+    ],
+    [
+     "22032@202602261437",
+     "possible"
+    ],
+    [
+     "22036@202602261437",
+     "possible"
+    ],
+    [
+     "22035@202602261437",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-22037-20260226",
+   "kind": "absent",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "22031@202602261437",
+     "strong"
+    ],
+    [
+     "22032@202602261437",
+     "possible"
+    ],
+    [
+     "22036@202602261437",
+     "possible"
+    ],
+    [
+     "22035@202602261437",
+     "possible"
+    ],
+    [
+     "22125@202602271834",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-22034-20260226",
+   "kind": "present",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "22034@202602261437",
+     "possible"
+    ],
+    [
+     "22033@202602261437",
+     "possible"
+    ],
+    [
+     "22032@202602261437",
+     "possible"
+    ]
+   ],
+   "answer_label": "possible"
+  },
+  {
+   "id": "rto-22034-20260226",
+   "kind": "absent",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "22033@202602261437",
+     "possible"
+    ],
+    [
+     "22032@202602261437",
+     "possible"
+    ],
+    [
+     "22243@202603031041",
+     "possible"
+    ],
+    [
+     "22039@202602261504",
+     "possible"
+    ],
+    [
+     "22314@202603041307",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-22036-20260226",
+   "kind": "present",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "22031@202602261437",
+     "strong"
+    ],
+    [
+     "22036@202602261437",
+     "possible"
+    ],
+    [
+     "22035@202602261437",
+     "possible"
+    ],
+    [
+     "22032@202602261437",
+     "possible"
+    ],
+    [
+     "22010@202602261446",
+     "possible"
+    ]
+   ],
+   "answer_label": "possible"
+  },
+  {
+   "id": "rto-22036-20260226",
+   "kind": "absent",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "22031@202602261437",
+     "possible"
+    ],
+    [
+     "22035@202602261437",
+     "possible"
+    ],
+    [
+     "22032@202602261437",
+     "possible"
+    ],
+    [
+     "22010@202602261446",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-22032-20260226",
+   "kind": "present",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "22024@202602271332",
+     "possible"
+    ],
+    [
+     "22036@202602261437",
+     "possible"
+    ],
+    [
+     "22035@202602261437",
+     "possible"
+    ],
+    [
+     "22032@202602261437",
+     "possible"
+    ],
+    [
+     "22031@202602261437",
+     "possible"
+    ]
+   ],
+   "answer_label": "possible"
+  },
+  {
+   "id": "rto-22032-20260226",
+   "kind": "absent",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "22024@202602271332",
+     "possible"
+    ],
+    [
+     "22036@202602261437",
+     "possible"
+    ],
+    [
+     "22035@202602261437",
+     "possible"
+    ],
+    [
+     "22031@202602261437",
+     "possible"
+    ],
+    [
+     "22064@202602261753",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-22061-20260226",
+   "kind": "present",
+   "difficulty": "hard",
+   "shown": [
+    [
+     "22010@202602261446",
+     "possible"
+    ],
+    [
+     "22031@202602261437",
+     "possible"
+    ],
+    [
+     "22036@202602261437",
+     "possible"
+    ],
+    [
+     "22035@202602261437",
+     "possible"
+    ],
+    [
+     "22033@202602261437",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-22061-20260226",
+   "kind": "absent",
+   "difficulty": "hard",
+   "shown": [
+    [
+     "22010@202602261446",
+     "possible"
+    ],
+    [
+     "22031@202602261437",
+     "possible"
+    ],
+    [
+     "22036@202602261437",
+     "possible"
+    ],
+    [
+     "22035@202602261437",
+     "possible"
+    ],
+    [
+     "22033@202602261437",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-22069-20260226",
+   "kind": "present",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "22069@202602262229",
+     "strong"
+    ],
+    [
+     "22024@202602271332",
+     "possible"
+    ]
+   ],
+   "answer_label": "strong"
+  },
+  {
+   "id": "rto-22069-20260226",
+   "kind": "absent",
+   "difficulty": "medium",
+   "shown": [],
+   "answer_label": null
+  },
+  {
+   "id": "rto-22076-20260227",
+   "kind": "present",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "22076@202602271032",
+     "possible"
+    ],
+    [
+     "22133@202602281030",
+     "possible"
+    ],
+    [
+     "22134@202602281030",
+     "possible"
+    ],
+    [
+     "22136@202602281106",
+     "possible"
+    ],
+    [
+     "22070@202603011303",
+     "possible"
+    ]
+   ],
+   "answer_label": "possible"
+  },
+  {
+   "id": "rto-22076-20260227",
+   "kind": "absent",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "22133@202602281030",
+     "possible"
+    ],
+    [
+     "22136@202602281106",
+     "possible"
+    ],
+    [
+     "22070@202603011303",
+     "possible"
+    ],
+    [
+     "22134@202602281030",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-22133-20260228",
+   "kind": "present",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "22133@202602281030",
+     "possible"
+    ],
+    [
+     "22006@202602261415",
+     "possible"
+    ],
+    [
+     "22134@202602281030",
+     "possible"
+    ],
+    [
+     "22076@202602271032",
+     "possible"
+    ]
+   ],
+   "answer_label": "possible"
+  },
+  {
+   "id": "rto-22133-20260228",
+   "kind": "absent",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "22076@202602271032",
+     "possible"
+    ],
+    [
+     "22006@202602261415",
+     "possible"
+    ],
+    [
+     "22134@202602281030",
+     "possible"
+    ],
+    [
+     "22002@202603041357",
+     "possible"
+    ],
+    [
+     "22304@202603041147",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-17682-20260228",
+   "kind": "present",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "17682@202602281204",
+     "possible"
+    ],
+    [
+     "21915@202602240958",
+     "possible"
+    ],
+    [
+     "22192@202602271518",
+     "possible"
+    ],
+    [
+     "22107@202602271518",
+     "possible"
+    ],
+    [
+     "22108@202602271518",
+     "possible"
+    ]
+   ],
+   "answer_label": "possible"
+  },
+  {
+   "id": "rto-17682-20260228",
+   "kind": "absent",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "21915@202602240958",
+     "possible"
+    ],
+    [
+     "22192@202602271518",
+     "possible"
+    ],
+    [
+     "22107@202602271518",
+     "possible"
+    ],
+    [
+     "22108@202602271518",
+     "possible"
+    ],
+    [
+     "22413@202603061344",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-21682-20260228",
+   "kind": "present",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "22196@202603021237",
+     "possible"
+    ],
+    [
+     "21682@202602281217",
+     "possible"
+    ],
+    [
+     "21986@202602251320",
+     "possible"
+    ]
+   ],
+   "answer_label": "possible"
+  },
+  {
+   "id": "rto-21682-20260228",
+   "kind": "absent",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "22196@202603021237",
+     "possible"
+    ],
+    [
+     "21986@202602251320",
+     "possible"
+    ],
+    [
+     "22085@202602271206",
+     "possible"
+    ],
+    [
+     "22022@202602261411",
+     "possible"
+    ],
+    [
+     "22348@202603051112",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-22163-20260301",
+   "kind": "present",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "22163@202603011029",
+     "possible"
+    ],
+    [
+     "22373@202603051433",
+     "possible"
+    ],
+    [
+     "22164@202603011159",
+     "possible"
+    ],
+    [
+     "22165@202603011300",
+     "possible"
+    ],
+    [
+     "22040@202602261504",
+     "possible"
+    ]
+   ],
+   "answer_label": "possible"
+  },
+  {
+   "id": "rto-22163-20260301",
+   "kind": "absent",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "22373@202603051433",
+     "possible"
+    ],
+    [
+     "22164@202603011159",
+     "possible"
+    ],
+    [
+     "22165@202603011300",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-22179-20260302",
+   "kind": "present",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "22179@202603021112",
+     "strong"
+    ],
+    [
+     "22213@202603021424",
+     "possible"
+    ],
+    [
+     "22595@202603111346",
+     "possible"
+    ],
+    [
+     "22591@202603111134",
+     "possible"
+    ],
+    [
+     "22162@202602281844",
+     "possible"
+    ]
+   ],
+   "answer_label": "strong"
+  },
+  {
+   "id": "rto-22179-20260302",
+   "kind": "absent",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "22213@202603021424",
+     "possible"
+    ],
+    [
+     "22162@202602281844",
+     "possible"
+    ],
+    [
+     "22595@202603111346",
+     "possible"
+    ],
+    [
+     "22591@202603111134",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-22183-20260302",
+   "kind": "present",
+   "difficulty": "hard",
+   "shown": [
+    [
+     "22580@202603101634",
+     "possible"
+    ],
+    [
+     "22183@202603021113",
+     "possible"
+    ]
+   ],
+   "answer_label": "possible"
+  },
+  {
+   "id": "rto-22183-20260302",
+   "kind": "absent",
+   "difficulty": "hard",
+   "shown": [
+    [
+     "22580@202603101634",
+     "possible"
+    ],
+    [
+     "22646@202603121703",
+     "possible"
+    ],
+    [
+     "22126@202602271834",
+     "possible"
+    ],
+    [
+     "22274@202603031529",
+     "possible"
+    ],
+    [
+     "22276@202603031529",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-22196-20260302",
+   "kind": "present",
+   "difficulty": "hard",
+   "shown": [],
+   "answer_label": null
+  },
+  {
+   "id": "rto-22196-20260302",
+   "kind": "absent",
+   "difficulty": "hard",
+   "shown": [],
+   "answer_label": null
+  },
+  {
+   "id": "rto-22241-20260303",
+   "kind": "present",
+   "difficulty": "easy",
+   "shown": [
+    [
+     "22241@202603031023",
+     "strong"
+    ],
+    [
+     "22601@202603111555",
+     "possible"
+    ],
+    [
+     "22072@202603021116",
+     "possible"
+    ]
+   ],
+   "answer_label": "strong"
+  },
+  {
+   "id": "rto-22241-20260303",
+   "kind": "absent",
+   "difficulty": "easy",
+   "shown": [
+    [
+     "22645@202603121628",
+     "possible"
+    ],
+    [
+     "22601@202603111555",
+     "possible"
+    ],
+    [
+     "22216@202603021501",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-22242-20260303",
+   "kind": "present",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "22242@202603031023",
+     "possible"
+    ],
+    [
+     "22599@202603111526",
+     "possible"
+    ],
+    [
+     "22241@202603031023",
+     "possible"
+    ],
+    [
+     "22152@202602281425",
+     "possible"
+    ],
+    [
+     "22601@202603111555",
+     "possible"
+    ]
+   ],
+   "answer_label": "possible"
+  },
+  {
+   "id": "rto-22242-20260303",
+   "kind": "absent",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "22152@202602281425",
+     "possible"
+    ],
+    [
+     "22599@202603111526",
+     "possible"
+    ],
+    [
+     "22241@202603031023",
+     "possible"
+    ],
+    [
+     "22601@202603111555",
+     "possible"
+    ],
+    [
+     "22316@202603041325",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-21115-20260304",
+   "kind": "present",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "21115@202603041329",
+     "strong"
+    ],
+    [
+     "22388@202603051613",
+     "possible"
+    ],
+    [
+     "22733@202603150817",
+     "possible"
+    ],
+    [
+     "22360@202603051236",
+     "possible"
+    ]
+   ],
+   "answer_label": "strong"
+  },
+  {
+   "id": "rto-21115-20260304",
+   "kind": "absent",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "22388@202603051613",
+     "possible"
+    ],
+    [
+     "22733@202603150817",
+     "possible"
+    ],
+    [
+     "22360@202603051236",
+     "possible"
+    ],
+    [
+     "22785@202603161405",
+     "possible"
+    ],
+    [
+     "22654@202603122322",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-22373-20260305",
+   "kind": "present",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "22373@202603051433",
+     "possible"
+    ],
+    [
+     "22672@202603131209",
+     "possible"
+    ]
+   ],
+   "answer_label": "possible"
+  },
+  {
+   "id": "rto-22373-20260305",
+   "kind": "absent",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "22672@202603131209",
+     "possible"
+    ],
+    [
+     "22270@202603031529",
+     "possible"
+    ],
+    [
+     "22269@202603031529",
+     "possible"
+    ],
+    [
+     "22431@202603061750",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-22381-20260305",
+   "kind": "present",
+   "difficulty": "hard",
+   "shown": [
+    [
+     "22381@202603051602",
+     "possible"
+    ],
+    [
+     "22425@202603061554",
+     "possible"
+    ],
+    [
+     "13544@202603030738",
+     "possible"
+    ],
+    [
+     "22314@202603041307",
+     "possible"
+    ]
+   ],
+   "answer_label": "possible"
+  },
+  {
+   "id": "rto-22381-20260305",
+   "kind": "absent",
+   "difficulty": "hard",
+   "shown": [
+    [
+     "22425@202603061554",
+     "possible"
+    ],
+    [
+     "13544@202603030738",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-22431-20260306",
+   "kind": "present",
+   "difficulty": "hard",
+   "shown": [
+    [
+     "22560@202603101216",
+     "possible"
+    ],
+    [
+     "22734@202603150818",
+     "possible"
+    ],
+    [
+     "22606@202603111715",
+     "possible"
+    ],
+    [
+     "22493@202603081512",
+     "possible"
+    ],
+    [
+     "22360@202603051236",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-22431-20260306",
+   "kind": "absent",
+   "difficulty": "hard",
+   "shown": [
+    [
+     "22560@202603101216",
+     "possible"
+    ],
+    [
+     "22734@202603150818",
+     "possible"
+    ],
+    [
+     "22606@202603111715",
+     "possible"
+    ],
+    [
+     "22493@202603081512",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-22546-20260310",
+   "kind": "present",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "22546@202603101420",
+     "possible"
+    ],
+    [
+     "22491@202603081215",
+     "possible"
+    ],
+    [
+     "22730@202603141754",
+     "possible"
+    ],
+    [
+     "22462@202603071544",
+     "possible"
+    ]
+   ],
+   "answer_label": "possible"
+  },
+  {
+   "id": "rto-22546-20260310",
+   "kind": "absent",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "22491@202603081215",
+     "possible"
+    ],
+    [
+     "22730@202603141754",
+     "possible"
+    ],
+    [
+     "22611@202603112014",
+     "possible"
+    ],
+    [
+     "14112@202603101753",
+     "possible"
+    ],
+    [
+     "22981@202603201306",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-22597-20260311",
+   "kind": "present",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "22597@202603111418",
+     "possible"
+    ],
+    [
+     "22751@202603151252",
+     "possible"
+    ]
+   ],
+   "answer_label": "possible"
+  },
+  {
+   "id": "rto-22597-20260311",
+   "kind": "absent",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "22720@202603141159",
+     "possible"
+    ],
+    [
+     "22751@202603151252",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-22646-20260312",
+   "kind": "present",
+   "difficulty": "hard",
+   "shown": [
+    [
+     "22646@202603121703",
+     "possible"
+    ],
+    [
+     "22988@202603201409",
+     "possible"
+    ]
+   ],
+   "answer_label": "possible"
+  },
+  {
+   "id": "rto-22646-20260312",
+   "kind": "absent",
+   "difficulty": "hard",
+   "shown": [
+    [
+     "22988@202603201409",
+     "possible"
+    ],
+    [
+     "22580@202603101634",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-22675-20260313",
+   "kind": "present",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "22675@202603131214",
+     "possible"
+    ],
+    [
+     "22672@202603131209",
+     "possible"
+    ]
+   ],
+   "answer_label": "possible"
+  },
+  {
+   "id": "rto-22675-20260313",
+   "kind": "absent",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "22672@202603131209",
+     "possible"
+    ],
+    [
+     "22704@202603131722",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-22730-20260314",
+   "kind": "present",
+   "difficulty": "easy",
+   "shown": [
+    [
+     "22730@202603141754",
+     "possible"
+    ],
+    [
+     "23208@202603240413",
+     "possible"
+    ],
+    [
+     "22611@202603112014",
+     "possible"
+    ],
+    [
+     "22885@202603191017",
+     "possible"
+    ],
+    [
+     "22799@202603161943",
+     "possible"
+    ]
+   ],
+   "answer_label": "possible"
+  },
+  {
+   "id": "rto-22730-20260314",
+   "kind": "absent",
+   "difficulty": "easy",
+   "shown": [
+    [
+     "23208@202603240413",
+     "possible"
+    ],
+    [
+     "22885@202603191017",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-22756-20260315",
+   "kind": "present",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "22756@202603151357",
+     "strong"
+    ],
+    [
+     "23208@202603240413",
+     "possible"
+    ],
+    [
+     "22611@202603112014",
+     "possible"
+    ],
+    [
+     "14112@202603101753",
+     "possible"
+    ],
+    [
+     "22799@202603161943",
+     "possible"
+    ]
+   ],
+   "answer_label": "strong"
+  },
+  {
+   "id": "rto-22756-20260315",
+   "kind": "absent",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "22567@202603101323",
+     "possible"
+    ],
+    [
+     "22799@202603161943",
+     "possible"
+    ],
+    [
+     "23208@202603240413",
+     "possible"
+    ],
+    [
+     "22611@202603112014",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-30838-20260316",
+   "kind": "present",
+   "difficulty": "hard",
+   "shown": [
+    [
+     "30838@202603161002",
+     "possible"
+    ]
+   ],
+   "answer_label": "possible"
+  },
+  {
+   "id": "rto-30838-20260316",
+   "kind": "absent",
+   "difficulty": "hard",
+   "shown": [],
+   "answer_label": null
+  },
+  {
+   "id": "rto-22778-20260316",
+   "kind": "present",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "22778@202603161240",
+     "strong"
+    ],
+    [
+     "23490@202603282040",
+     "possible"
+    ],
+    [
+     "22761@202603160453",
+     "possible"
+    ]
+   ],
+   "answer_label": "strong"
+  },
+  {
+   "id": "rto-22778-20260316",
+   "kind": "absent",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "22761@202603160453",
+     "possible"
+    ],
+    [
+     "23490@202603282040",
+     "possible"
+    ],
+    [
+     "23423@202603271316",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-22799-20260316",
+   "kind": "present",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "22799@202603161943",
+     "strong"
+    ],
+    [
+     "22981@202603201306",
+     "possible"
+    ],
+    [
+     "23208@202603240413",
+     "possible"
+    ],
+    [
+     "23514@202603291456",
+     "possible"
+    ]
+   ],
+   "answer_label": "strong"
+  },
+  {
+   "id": "rto-22799-20260316",
+   "kind": "absent",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "22981@202603201306",
+     "possible"
+    ],
+    [
+     "22885@202603191017",
+     "possible"
+    ],
+    [
+     "23208@202603240413",
+     "possible"
+    ],
+    [
+     "23528@202603292357",
+     "possible"
+    ],
+    [
+     "23514@202603291456",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-17399-20260317",
+   "kind": "present",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "17399@202603170032",
+     "strong"
+    ],
+    [
+     "22860@202603181322",
+     "possible"
+    ],
+    [
+     "22859@202603181322",
+     "possible"
+    ],
+    [
+     "22861@202603181322",
+     "possible"
+    ],
+    [
+     "23101@202603221200",
+     "possible"
+    ]
+   ],
+   "answer_label": "strong"
+  },
+  {
+   "id": "rto-17399-20260317",
+   "kind": "absent",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "22860@202603181322",
+     "possible"
+    ],
+    [
+     "22859@202603181322",
+     "possible"
+    ],
+    [
+     "22861@202603181322",
+     "possible"
+    ],
+    [
+     "23101@202603221200",
+     "possible"
+    ],
+    [
+     "22734@202603150818",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-22673-20260318",
+   "kind": "present",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "22673@202603181006",
+     "strong"
+    ],
+    [
+     "23322@202603252045",
+     "possible"
+    ],
+    [
+     "23062@202603211827",
+     "possible"
+    ]
+   ],
+   "answer_label": "strong"
+  },
+  {
+   "id": "rto-22673-20260318",
+   "kind": "absent",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "23322@202603252045",
+     "possible"
+    ],
+    [
+     "23063@202603220825",
+     "possible"
+    ],
+    [
+     "23062@202603211827",
+     "possible"
+    ],
+    [
+     "11245@202603191534",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-22885-20260319",
+   "kind": "present",
+   "difficulty": "hard",
+   "shown": [
+    [
+     "22885@202603191017",
+     "possible"
+    ],
+    [
+     "23513@202603291456",
+     "possible"
+    ],
+    [
+     "23514@202603291456",
+     "possible"
+    ]
+   ],
+   "answer_label": "possible"
+  },
+  {
+   "id": "rto-22885-20260319",
+   "kind": "absent",
+   "difficulty": "hard",
+   "shown": [
+    [
+     "23603@202603311311",
+     "possible"
+    ],
+    [
+     "23513@202603291456",
+     "possible"
+    ],
+    [
+     "23514@202603291456",
+     "possible"
+    ],
+    [
+     "23208@202603240413",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-14984-20260319",
+   "kind": "present",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "23209@202603240416",
+     "possible"
+    ],
+    [
+     "23119@202604011026",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-14984-20260319",
+   "kind": "absent",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "23056@202603211518",
+     "possible"
+    ],
+    [
+     "23209@202603240416",
+     "possible"
+    ],
+    [
+     "23339@202603261000",
+     "possible"
+    ],
+    [
+     "23119@202604011026",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-22182-20260320",
+   "kind": "present",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "22182@202603201301",
+     "possible"
+    ],
+    [
+     "23217@202603241216",
+     "possible"
+    ]
+   ],
+   "answer_label": "possible"
+  },
+  {
+   "id": "rto-22182-20260320",
+   "kind": "absent",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "23217@202603241216",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-22183-20260320",
+   "kind": "present",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "22183@202603201301",
+     "strong"
+    ],
+    [
+     "23173@202603231249",
+     "possible"
+    ],
+    [
+     "23216@202603241206",
+     "possible"
+    ],
+    [
+     "23342@202603261100",
+     "possible"
+    ],
+    [
+     "22988@202603201409",
+     "possible"
+    ]
+   ],
+   "answer_label": "strong"
+  },
+  {
+   "id": "rto-22183-20260320",
+   "kind": "absent",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "23173@202603231249",
+     "possible"
+    ],
+    [
+     "22868@202603181532",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-22988-20260320",
+   "kind": "present",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "22868@202603181532",
+     "possible"
+    ],
+    [
+     "23604@202603311323",
+     "possible"
+    ],
+    [
+     "23254@202603241726",
+     "possible"
+    ],
+    [
+     "22660@202603191225",
+     "possible"
+    ],
+    [
+     "22661@202603191227",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-22988-20260320",
+   "kind": "absent",
+   "difficulty": "medium",
+   "shown": [
+    [
+     "22868@202603181532",
+     "possible"
+    ],
+    [
+     "23604@202603311323",
+     "possible"
+    ],
+    [
+     "23120@202604011027",
+     "possible"
+    ],
+    [
+     "22660@202603191225",
+     "possible"
+    ],
+    [
+     "22661@202603191227",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  },
+  {
+   "id": "rto-22991-20260320",
+   "kind": "present",
+   "difficulty": "hard",
+   "shown": [
+    [
+     "22991@202603201441",
+     "possible"
+    ],
+    [
+     "23110@202603221244",
+     "possible"
+    ],
+    [
+     "23175@202603231302",
+     "possible"
+    ]
+   ],
+   "answer_label": "possible"
+  },
+  {
+   "id": "rto-22991-20260320",
+   "kind": "absent",
+   "difficulty": "hard",
+   "shown": [
+    [
+     "23110@202603221244",
+     "possible"
+    ],
+    [
+     "23175@202603231302",
+     "possible"
+    ]
+   ],
+   "answer_label": null
+  }
+ ]
+}
