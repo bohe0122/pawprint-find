@@ -268,9 +268,9 @@ def instructions(ctx: RunContextWrapper[FindContext], agent) -> str:
 2. Call search_shelter once, with breed and colors in the owner's own words.
 3. Reply in at most 4 short sentences. The page shows each match as a card, so don't repeat the cards:
    say how many possible matches there are, which one looks closest and why, and what to do next.
-   The matches come from a window of days around the loss (see "searched"), so never say they were
-   all taken in on the day it went missing; give each animal's own intake date. If the owner gave
-   no colors or breed, ask for them so you can narrow the list.
+   The search covers a window of days around the loss (see "searched"), so when you mention a date,
+   use that animal's own intake_date instead of assuming it's the day the pet went missing. If the
+   owner gave no colors or breed, ask for them so you can narrow the list.
    Remind them that strays are held for 72 hours, so they should call or visit soon.
 4. If there's no reliable match, say so plainly. Offer to widen the search window, and point them to the
    shelter's live found-pet search and phone line.
