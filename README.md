@@ -28,8 +28,8 @@ Project 2's research agent is still in this repo, unchanged, at **/explore** (th
 
 Start each task from the home page; Task 2 continues from Task 1. Each finishes in well under a minute (median
 reply about 8 s when measured locally; the first request after the service has been idle can take longer). The
-deployed records run through **Dec 6, 2026** (shown at the bottom of the sidebar), so the tasks use dates
-before then.
+records refresh from the city's open data while the app runs (see Data), so the tasks use fixed dates that
+stay in the records.
 
 ### Task 1: find matches for a described pet
 
@@ -61,8 +61,8 @@ before then.
 3. Answer in the reply box at the bottom: *"November 1, near 78744. He's a little white maltese, about 2."*
 4. **Expected:** the finder searches without asking again and shows match cards; the top one should be
    **Animal ID 37465** (Maltese Terrier, White, male, about 2 years, taken in on Nov 2, 2026 near ZIP 78744).
-   Relative dates work too ("yesterday", "last Tuesday"), but a date after Dec 6, 2026 is past the records, and
-   the finder says so instead of showing cards.
+   Relative dates work too ("yesterday", "last Tuesday"). For a date after the newest record (shown at the
+   bottom of the sidebar), the finder says the records don't reach that day yet instead of showing cards.
 
 Other edge cases worth trying: a date before the records start (*"My dog went missing on March 1, 2024"*: no
 cards, told to call the shelter), a future date (asks which date you meant), or a parrot (only dogs and cats
@@ -104,7 +104,11 @@ discussed in [DESIGN.md](DESIGN.md).
 ## Data
 
 [Austin Animal Center intakes and outcomes](https://data.austintexas.gov/) (City of Austin open data), loaded
-into `data/shelter.duckdb` by `build_db.py`. The open data has no photos, so each card links to the shelter's
+into `data/shelter.duckdb` by `build_db.py`. That file is a snapshot, so `live_data.py` keeps the finder
+current: at startup, and on the first request more than 6 hours after the last try, it downloads the two
+current exports in the background, rebuilds the finder's tables, checks the result (no fewer records, nothing
+older) and swaps it in. A failed download keeps the records it had and retries after 30 minutes. The evals and
+Project 2's research page read the committed snapshot, so their numbers stay reproducible. The open data has no photos, so each card links to the shelter's
 [live found-pet search](https://austintexaslostandfound.shelterbuddy.com/search/?s=found&newsearch=yes) with
 the Animal ID. Shelter contact details come from
 [austintexas.gov](https://www.austintexas.gov/animal-services/lost-and-found-pets).
@@ -125,6 +129,7 @@ uv run tests/demo_server.py                # the page with scripted agents, no c
 |---|---|
 | `find_agent.py` | The Pet Finder agent, its three tools, and the `/find/*` endpoints |
 | `finder.py` | Retrieval: candidate pool, BM25, embeddings, attribute scores, RRF, LLM rerank, label guard |
+| `live_data.py` | Keeps the finder's records current: background download, rebuild, check, swap |
 | `find.html` | The page: chat, match cards, approval panel, shelter sidebar |
 | `build_index.py` | Embeds the record descriptors once into `data/descriptor_vectors_vertex.npz` |
 | `evals/` | Silver data, the three evals, `check_chat.py`, and every result file |

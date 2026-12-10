@@ -30,6 +30,7 @@ from fastapi import APIRouter
 from pydantic import BaseModel
 
 import finder
+import live_data
 
 set_tracing_disabled(True)  # the SDK's default tracing uploads to OpenAI; we use Gemini (as in app.py)
 
@@ -320,6 +321,7 @@ def warm() -> None:
         finder.load_store()
     except Exception as e:  # never block startup: the first search will load them (or fall back) instead
         print(f"Find warm-up skipped: {type(e).__name__}: {e}")
+    live_data.maybe_refresh()  # fetch newer records in the background; the snapshot serves meanwhile
 
 
 router = APIRouter(prefix="/find", on_startup=[warm])
@@ -369,6 +371,7 @@ def _shown(ctx: FindContext) -> list[str]:
 @router.post("/chat")
 async def find_chat(req: FindRequest):
     session_id = req.session_id or str(uuid.uuid4())
+    live_data.maybe_refresh()
     if session_id in pending:  # a new message instead of a decision: treat the draft as cancelled
         await _decide(session_id, approve=False, inquiry=None)
     ctx = contexts.setdefault(session_id, FindContext())
@@ -411,7 +414,9 @@ async def find_approve(req: ApproveRequest):
 
 @router.get("/info")
 def find_info():
-    return {"latest_intake_record": f"{finder.latest_intake_date():%b %-d, %Y}", "shelter": SHELTER}
+    live_data.maybe_refresh()
+    return {"latest_intake_record": f"{finder.latest_intake_date():%b %-d, %Y}", "shelter": SHELTER,
+            "data_refresh": live_data.status}
 
 
 @router.post("/clear")

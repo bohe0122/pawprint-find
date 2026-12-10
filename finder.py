@@ -96,8 +96,14 @@ class LostPet:
 
 @lru_cache(maxsize=1)
 def corpus() -> pd.DataFrame:
-    """Every dog and cat that came in through a lost-pet source. Read once, kept in memory (~16K rows)."""
-    db = duckdb.connect(str(DB_PATH), read_only=True, config={"enable_external_access": False})
+    """Every dog and cat that came in through a lost-pet source. Read once, kept in memory (~16K rows).
+    live_data.py points DB_PATH at a fresher download while the app runs and clears this cache."""
+    return read_corpus(DB_PATH)
+
+
+def read_corpus(path: Path) -> pd.DataFrame:
+    """The corpus from one DuckDB file, uncached: live_data.py checks a new download with it before swapping."""
+    db = duckdb.connect(str(path), read_only=True, config={"enable_external_access": False})
     sources = ", ".join(f"'{s}'" for s in LOST_PET_SOURCES)
     # last_outcome is the first outcome recorded after this intake, for the page to show as the
     # "last known status". It is never a ranking signal: in the eval every answer went home, so ranking
@@ -270,16 +276,23 @@ class VectorStore:
         return self.embedder.embed([text])[0]
 
 
-@lru_cache(maxsize=2)
 def load_store(embedder_name: str | None = None) -> tuple[VectorStore | None, str | None]:
     """The VectorStore, or (None, why) when it can't load (wrong model in the index, no credentials).
     Callers then rank with BM25 + attributes instead of failing: rank() treats store=None as a fallback.
-    Cached: the index (2,300 x 768 floats) loads once per process, and query vectors stay cached in it."""
+    The store is cached: the index (2,300 x 768 floats) loads once per process, and query vectors stay
+    cached in it. Its warning is read on every call, since a live data refresh clears it."""
+    store = _store(embedder_name)
+    if isinstance(store, str):
+        return None, store
+    return store, store.warning
+
+
+@lru_cache(maxsize=2)
+def _store(embedder_name: str | None) -> VectorStore | str:
     try:
-        store = VectorStore(make_embedder(embedder_name))
-        return store, store.warning
+        return VectorStore(make_embedder(embedder_name))
     except Exception as e:
-        return None, f"semantic search unavailable ({type(e).__name__}: {e})"
+        return f"semantic search unavailable ({type(e).__name__}: {e})"
 
 
 def semantic_scores(q: LostPet, pool: pd.DataFrame, store: VectorStore) -> np.ndarray:
