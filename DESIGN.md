@@ -30,7 +30,7 @@ I also tested the agent using 30 conversations, and 29 out of 30 conversations c
 
 ## Token Cost
 
-Most of the token costs are from LLM, Embedding and Reranking. The embeddings for animal records are generated in advance to avoid repeated computations, this allows reduced token cost of each search.
+Most of the token costs are from LLM, Embedding and Reranking. The embeddings for animal records are generated in advance to avoid repeated computations, this allows reduced token cost of each search. After three round agent evaluation, one search used about 4500 input and 1700 output tokens. My agent is using Gemini 3.5 Flash prices, that will be about $0.02 per search.
 
 ## Metrics
 
